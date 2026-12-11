@@ -1,0 +1,166 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import {
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
+import { FileText, Menu, Moon, Sun, X } from "@/components/icons";
+import { usePortfolioTheme } from "@/components/theme/use-portfolio-theme";
+import { Button } from "@/components/ui/button";
+import { NAV_LINKS, SITE_META } from "@/data/portfolio";
+
+/**
+ * Sticky top navigation bar with route awareness, theme toggle, pending resume slot,
+ * and an accessible mobile drawer.
+ */
+export function SiteHeader() {
+  const pathname = usePathname();
+  const { isDark, toggleTheme } = usePortfolioTheme();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const mobileNavId = useId();
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  const isProjectsSection = pathname.startsWith("/projects");
+
+  // Reset transient drawer state when Next.js <Activity> hides a route.
+  useLayoutEffect(() => {
+    return () => setMenuOpen(false);
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [menuOpen]);
+
+  return (
+    <header className="sticky top-0 z-30 border-b border-outline-variant bg-surface">
+      <div className="max-w-5xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-gutter-sm rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        >
+          <span className="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-on-primary font-label text-label-md">
+            {SITE_META.monogram}
+          </span>
+          <span className="font-title text-title-md text-on-surface whitespace-nowrap">
+            {SITE_META.handle}
+          </span>
+        </Link>
+
+        <div className="flex items-center gap-gutter-sm sm:gap-gutter-md">
+          <nav aria-label="Primary" className="hidden lg:flex items-center gap-gutter-lg">
+            {NAV_LINKS.map((item) => {
+              const isActive = item.href === "/#projects" && isProjectsSection;
+              return (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  className={`whitespace-nowrap font-body text-label-lg rounded px-gutter-xs py-gutter-xs transition-colors duration-150 ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${isActive
+                      ? "text-primary"
+                      : "text-on-surface-variant hover:text-primary"
+                    }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <button
+            type="button"
+            disabled
+            aria-disabled="true"
+            title="Resume link pending"
+            className="hidden lg:inline-flex items-center justify-center gap-gutter-xs whitespace-nowrap px-gutter-md py-gutter-xs rounded border border-outline-variant bg-surface-container-low text-on-surface-variant font-label text-label-md cursor-not-allowed"
+          >
+            <FileText className="w-4 h-4" aria-hidden="true" />
+            <span>Resume</span>
+            <span className="text-label-sm px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant">
+              Pending
+            </span>
+          </button>
+
+          <Button
+            variant="icon"
+            onClick={toggleTheme}
+            aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+            aria-pressed={isDark}
+            suppressHydrationWarning
+          >
+            <Sun className="hidden dark:block w-5 h-5" aria-hidden="true" />
+            <Moon className="block dark:hidden w-5 h-5" aria-hidden="true" />
+          </Button>
+
+          <Button
+            ref={menuButtonRef}
+            variant="icon"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={menuOpen}
+            aria-controls={mobileNavId}
+            className="lg:hidden"
+          >
+            {menuOpen ? (
+              <X className="w-5 h-5" aria-hidden="true" />
+            ) : (
+              <Menu className="w-5 h-5" aria-hidden="true" />
+            )}
+          </Button>
+        </div>
+      </div>
+
+      {menuOpen && (
+        <nav
+          id={mobileNavId}
+          aria-label="Mobile primary"
+          className="lg:hidden absolute top-full left-0 right-0 z-50 border-t border-b border-outline-variant bg-surface-container-low shadow-lg"
+        >
+          <div className="max-w-5xl mx-auto px-page-margin py-gutter-md flex flex-col gap-gutter-xs">
+            {NAV_LINKS.map((item) => {
+              const isActive = item.href === "/#projects" && isProjectsSection;
+              return (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => setMenuOpen(false)}
+                  className={`font-body text-title-md hover:bg-surface-container rounded px-gutter-sm py-gutter-sm transition-colors duration-150 ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${isActive
+                      ? "text-primary"
+                      : "text-on-surface hover:text-primary"
+                    }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+            <button
+              type="button"
+              disabled
+              aria-disabled="true"
+              className="mt-gutter-xs inline-flex items-center justify-between px-gutter-sm py-gutter-sm rounded border border-outline-variant bg-surface-container text-on-surface-variant font-label text-label-md cursor-not-allowed"
+            >
+              <span className="inline-flex items-center gap-gutter-xs">
+                <FileText className="w-4 h-4" aria-hidden="true" />
+                <span>Resume</span>
+              </span>
+              <span className="text-label-sm">Pending</span>
+            </button>
+          </div>
+        </nav>
+      )}
+    </header>
+  );
+}
