@@ -1,6 +1,6 @@
 # Development Status
 
-Last verified: 2026-12-12
+Last verified: 2026-12-13
 
 ## Objective and phase
 
@@ -16,6 +16,8 @@ Build a personal full-stack web development portfolio. The app is currently in t
 - Contact channels are wired to email, GitHub, and LinkedIn. Resume actions are intentionally disabled and marked pending (`components/sections/contact-section.tsx`, `data/portfolio.ts`).
 - Hero now fills the viewport below the sticky header so the `/#projects` navigation target produces a visible section scroll (`components/sections/hero-section.tsx`).
 - Header brand link now explicitly scrolls the home page to the document top when already on `/` (`components/layout/site-header.tsx`).
+- Header brand now uses the supplied light/dark Clarence logo lockups as one accessible theme-aware brand link (`components/layout/site-header.tsx`, `public/brand/`).
+- Header logo lockup height reduced to approximately 1.5× the 14px navigation text size (`components/layout/site-header.tsx`).
 - `npm.cmd run lint` passed.
 - `npm.cmd run build` passed and generated the home, archive, not-found, and project detail routes.
 

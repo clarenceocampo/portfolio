@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
   useEffect,
@@ -13,7 +14,7 @@ import type { MouseEvent } from "react";
 import { FileText, Menu, Moon, Sun, X } from "@/components/icons";
 import { usePortfolioTheme } from "@/components/theme/use-portfolio-theme";
 import { Button } from "@/components/ui/button";
-import { NAV_LINKS, SITE_META } from "@/data/portfolio";
+import { NAV_LINKS } from "@/data/portfolio";
 
 /**
  * Sticky top navigation bar with route awareness, theme toggle, pending resume slot,
@@ -63,12 +64,25 @@ export function SiteHeader() {
           onClick={handleBrandClick}
           className="inline-flex items-center gap-gutter-sm rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
-          <span className="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-on-primary font-label text-label-md">
-            {SITE_META.monogram}
-          </span>
-          <span className="font-title text-title-md text-on-surface whitespace-nowrap">
-            {SITE_META.handle}
-          </span>
+          <Image
+            src="/brand/clarence-logo-light.svg"
+            alt="clarence"
+            width={187}
+            height={32}
+            priority
+            sizes="(min-width: 640px) 187px, 164px"
+            className="h-[21px] w-auto dark:hidden sm:h-6"
+          />
+          <Image
+            src="/brand/clarence-logo-dark.svg"
+            alt=""
+            aria-hidden="true"
+            width={187}
+            height={32}
+            priority
+            sizes="(min-width: 640px) 187px, 164px"
+            className="hidden h-[21px] w-auto dark:block sm:h-6"
+          />
         </Link>
 
         <div className="flex items-center gap-gutter-sm sm:gap-gutter-md">
