@@ -18,6 +18,7 @@ Build a personal full-stack web development portfolio. The app is currently in t
 - Header brand link now explicitly scrolls the home page to the document top when already on `/` (`components/layout/site-header.tsx`).
 - Header brand now uses the supplied light/dark Clarence logo lockups as one accessible theme-aware brand link (`components/layout/site-header.tsx`, `public/brand/`).
 - Header logo lockup height reduced to approximately 1.5× the 14px navigation text size (`components/layout/site-header.tsx`).
+- Clarence icon is registered as the favicon and is shown as the compact header brand below the `sm` breakpoint (`app/layout.tsx`, `components/layout/site-header.tsx`, `public/brand/clarence-icon.svg`).
 - `npm.cmd run lint` passed.
 - `npm.cmd run build` passed and generated the home, archive, not-found, and project detail routes.
 

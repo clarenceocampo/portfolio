@@ -71,7 +71,7 @@ export function SiteHeader() {
             height={32}
             priority
             sizes="(min-width: 640px) 187px, 164px"
-            className="h-[21px] w-auto dark:hidden sm:h-6"
+            className="block h-[21px] w-auto dark:hidden sm:h-6"
           />
           <Image
             src="/brand/clarence-logo-dark.svg"
@@ -81,7 +81,15 @@ export function SiteHeader() {
             height={32}
             priority
             sizes="(min-width: 640px) 187px, 164px"
-            className="hidden h-[21px] w-auto dark:block sm:h-6"
+            className="hidden h-[21px] w-auto sm:dark:block sm:h-6"
+          />
+          <Image
+            src="/brand/clarence-icon.svg"
+            alt="clarence"
+            width={32}
+            height={32}
+            priority
+            className="block h-7 w-7 sm:hidden"
           />
         </Link>
 

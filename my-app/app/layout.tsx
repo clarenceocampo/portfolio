@@ -27,6 +27,11 @@ export const metadata: Metadata = {
   title: "Clarence Ocampo — Full-Stack Development Portfolio",
   description:
     "Personal full-stack web development portfolio documenting software designed, shipped, and maintained by Clarence Ocampo.",
+  icons: {
+    icon: "/brand/clarence-icon.svg",
+    shortcut: "/brand/clarence-icon.svg",
+    apple: "/brand/clarence-icon.svg",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
