@@ -1,0 +1,55 @@
+# Development Status
+
+Last verified: 2026-12-12
+
+## Objective and phase
+
+Build a personal full-stack web development portfolio. The app is currently in the **portfolio foundation/template phase**: the site structure and reusable presentation components exist, while project content and production assets are still placeholders.
+
+## Completed and verified
+
+- Home route composes hero, featured projects, about, education, and contact sections (`app/page.tsx`).
+- Shared App Router layout includes metadata, sticky header, footer, typography, and theme initialization (`app/layout.tsx`, `components/layout/`).
+- Theme toggle persists light/dark preference in `localStorage` and supports cross-tab updates (`components/theme/use-portfolio-theme.ts`).
+- Project archive supports category filters and progressive loading logic (`app/projects/page.tsx`, `components/projects/project-archive.tsx`).
+- Project detail routes use data-driven slugs, static params, metadata, and not-found handling (`app/projects/[slug]/page.tsx`, `data/portfolio.ts`).
+- Contact channels are wired to email, GitHub, and LinkedIn. Resume actions are intentionally disabled and marked pending (`components/sections/contact-section.tsx`, `data/portfolio.ts`).
+- Hero now fills the viewport below the sticky header so the `/#projects` navigation target produces a visible section scroll (`components/sections/hero-section.tsx`).
+- Header brand link now explicitly scrolls the home page to the document top when already on `/` (`components/layout/site-header.tsx`).
+- `npm.cmd run lint` passed.
+- `npm.cmd run build` passed and generated the home, archive, not-found, and project detail routes.
+
+## In progress / unverified
+
+- No code feature is explicitly marked in progress.
+- All four project records are marked `isTemplate: true`; their descriptions, demos, screenshots, and source links are not verified production project content.
+- Visual browser behavior, responsive layout, keyboard interaction, and external links have not been manually tested in this session.
+
+## Pending tasks
+
+1. Replace template project records with real project data and working live/source URLs.
+2. Add real project screenshots/media in place of `MediaPlaceholder`.
+3. Add the real resume URL/file when ready and enable the resume actions.
+4. Perform manual responsive, accessibility, and link validation.
+5. Decide whether the duplicate parent/app lockfiles are intentional and, if not, remove the build warning by clarifying the Turbopack root.
+
+## Known bugs and blockers
+
+- No confirmed runtime bugs from the inspected code or successful lint/build.
+- Build warning: Next.js detects both `portfolio/package-lock.json` and `my-app/package-lock.json` and infers the workspace root from the parent lockfile.
+- Project demo links currently point to `#live-demo-placeholder`; source links currently point to `https://github.com`.
+- Resume is intentionally unavailable.
+
+## Technical decisions
+
+- Next.js App Router with TypeScript and React 19; pages are primarily server components with client-only islands for navigation, filtering, and theme state.
+- Portfolio content is centralized in `data/portfolio.ts` and rendered through reusable section, project, card, chip, and button components.
+- Tailwind CSS is processed through the Next.js Turbopack loader; `cacheComponents`, partial prefetching, and Next.js agent feedback are enabled in `next.config.ts`.
+- Project detail pages are generated from the typed `PROJECTS` data rather than a database or API.
+
+## Next recommended task
+
+Replace the sample project entries with the first verified real project, including its description, feature list, technology list, live URL, source URL, and screenshot. Then rerun lint/build and manually check the archive and detail route.
+
+Relevant files: `data/portfolio.ts`, `components/projects/project-card.tsx`, `components/ui/media-placeholder.tsx`, `app/projects/page.tsx`, and `app/projects/[slug]/page.tsx`.
+

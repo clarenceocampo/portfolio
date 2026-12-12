@@ -9,6 +9,7 @@ import {
   useRef,
   useState,
 } from "react";
+import type { MouseEvent } from "react";
 import { FileText, Menu, Moon, Sun, X } from "@/components/icons";
 import { usePortfolioTheme } from "@/components/theme/use-portfolio-theme";
 import { Button } from "@/components/ui/button";
@@ -26,6 +27,14 @@ export function SiteHeader() {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   const isProjectsSection = pathname.startsWith("/projects");
+
+  const handleBrandClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (pathname !== "/") return;
+
+    event.preventDefault();
+    setMenuOpen(false);
+    window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+  };
 
   // Reset transient drawer state when Next.js <Activity> hides a route.
   useLayoutEffect(() => {
@@ -51,6 +60,7 @@ export function SiteHeader() {
       <div className="max-w-5xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md">
         <Link
           href="/"
+          onClick={handleBrandClick}
           className="inline-flex items-center gap-gutter-sm rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
           <span className="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-on-primary font-label text-label-md">

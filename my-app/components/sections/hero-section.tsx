@@ -10,7 +10,7 @@ export function HeroSection() {
   return (
     <section
       aria-labelledby="intro-heading"
-      className="max-w-5xl mx-auto px-page-margin py-section-sm lg:pt-section-lg lg:pb-section border-b border-outline-variant"
+      className="min-h-[calc(100svh-4rem)] max-w-5xl mx-auto px-page-margin py-section-sm lg:pt-section-lg lg:pb-section flex items-center border-b border-outline-variant"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-center">
         <div className="lg:col-span-7 flex flex-col gap-gutter-md lg:gap-gutter-lg">
