@@ -4,7 +4,7 @@ import type { ComponentPropsWithRef, ReactNode } from "react";
 type ButtonVariant = "primary" | "secondary" | "icon";
 
 const BASE_INTERACTIVE =
-  "inline-flex items-center justify-center rounded font-body transition-colors duration-150 ease-state-change motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
+  "inline-flex cursor-pointer items-center justify-center rounded font-body transition-colors duration-150 ease-state-change motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:

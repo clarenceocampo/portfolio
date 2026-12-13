@@ -61,3 +61,13 @@ Replace the sample project entries with the first verified real project, includi
 
 Relevant files: `data/portfolio.ts`, `components/projects/project-card.tsx`, `components/ui/media-placeholder.tsx`, `app/projects/page.tsx`, and `app/projects/[slug]/page.tsx`.
 
+## Root migration update
+
+- The Next.js application was migrated from `my-app/` into the repository root.
+- Package configuration and the lockfile are now consolidated at the root without changing portfolio content or application dependencies.
+- `.agents/skills/` and the installed `ui-ux-pro-max` skill were preserved; `skills-lock.json` now points to `.agents/skills/ui-ux-pro-max/SKILL.md`.
+- Runtime brand assets are in `public/brand/`; source logos and Stitch references remain preserved at the repository root.
+- `.env.local` remains protected by the root `.gitignore`, and the obsolete `my-app/` directory was removed after migration checks.
+- Root validation passed: `npm run lint`, `npx tsc --noEmit`, and `npm run build`. Development-server checks returned 200 for `/`, `/projects`, the project detail route, and migrated brand assets. `/api/github` reached the route but returned 500 because outbound GitHub access was blocked in the validation environment.
+- Hero spacing was tightened while preserving the existing layout system, GitHub and LinkedIn shortcuts were added beside the contact CTA, and shared button controls now use an explicit pointer cursor (`components/sections/hero-section.tsx`, `components/ui/button.tsx`).
+

@@ -45,7 +45,7 @@ export const SITE_META = {
   fullName: "Clarence Ocampo",
   roleLabel: "Full-Stack Web Developer",
   tagline:
-    "I build personal full-stack web applications from scratch. This portfolio documents the software I design, ship, and maintain.",
+    "I design and build full-stack web applications from scratch.",
   footerTagline: "Full-stack web development portfolio",
 } as const;
 
