@@ -1,6 +1,6 @@
 # Development Status
 
-Last verified: 2026-12-13
+Last verified: 2026-12-14
 
 ## Objective and phase
 
@@ -19,7 +19,12 @@ Build a personal full-stack web development portfolio. The app is currently in t
 - Header brand now uses the supplied light/dark Clarence logo lockups as one accessible theme-aware brand link (`components/layout/site-header.tsx`, `public/brand/`).
 - Header logo lockup height reduced to approximately 1.5× the 14px navigation text size (`components/layout/site-header.tsx`).
 - Clarence icon is registered as the favicon and is shown as the compact header brand below the `sm` breakpoint (`app/layout.tsx`, `components/layout/site-header.tsx`, `public/brand/clarence-icon.svg`).
+- Created the empty App Router API namespace for future route handlers (`app/api/`).
+- Hero focus card now fetches `/api/github`, renders active/completed/exploring project states, and preserves a usable fallback when GitHub data is unavailable (`components/sections/current-focus-card.tsx`, `components/sections/hero-section.tsx`).
+- Current focus card now validates API payloads, handles loading/error/configuration states explicitly, normalizes recognized GitHub technology topics, caps labels at three, and labels `pushed_at` as `Last activity` (`components/sections/current-focus-card.tsx`).
+- Hero height is now capped responsively and its desktop columns are balanced; the focus card has a token-based primary accent, elevation, clearer labels, and consistent technology chips (`components/sections/hero-section.tsx`, `components/sections/current-focus-card.tsx`).
 - `npm.cmd run lint` passed.
+- `npm.cmd run build` passed, including the `/api/github` route.
 - `npm.cmd run build` passed and generated the home, archive, not-found, and project detail routes.
 
 ## In progress / unverified

@@ -43,7 +43,7 @@ export const SITE_META = {
   monogram: "CO",
   handle: "clarence",
   fullName: "Clarence Ocampo",
-  roleLabel: "Full-Stack Web Development",
+  roleLabel: "Full-Stack Web Developer",
   tagline:
     "I build personal full-stack web applications from scratch. This portfolio documents the software I design, ship, and maintain.",
   footerTagline: "Full-stack web development portfolio",
