@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Code2 } from "@/components/icons";
+import { TiltCard } from "@/components/TiltCard";
 import { Card } from "@/components/ui/card";
 import { Chip } from "@/components/ui/chip";
 import { CURRENT_FOCUS } from "@/data/portfolio";
@@ -263,13 +264,13 @@ export function CurrentFocusCard() {
   return (
     <Card
       variant="elevated"
-      className="relative overflow-hidden border-primary/30 bg-surface-container-low p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md shadow-lg"
+      className="hero-reveal hero-reveal--right relative overflow-hidden border-primary/30 bg-surface-container-low p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md shadow-lg"
     >
       <div
         aria-hidden="true"
         className="absolute inset-x-0 top-0 h-1 bg-primary"
       />
-      <div className="flex flex-col gap-gutter-lg">
+      <TiltCard className="flex flex-col gap-gutter-lg">
         <div className="flex flex-wrap items-start justify-between gap-gutter-sm md:gap-gutter-md">
           <div className="flex items-center gap-gutter-sm min-w-0">
             <Code2
@@ -282,14 +283,20 @@ export function CurrentFocusCard() {
           </div>
           <Chip
             variant={isActive ? "success" : "neutral"}
-            className={
+            className={`${isActive ? "gap-1.5" : ""} ${
               isCompleted
                 ? "text-primary border-primary/30"
                 : isUnavailable
                   ? "text-error border-error/30"
                   : ""
-            }
+            }`}
           >
+            {isActive && (
+              <span aria-hidden="true" className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-700/60 dark:bg-emerald-400/60 motion-reduce:hidden animate-ping" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-700 dark:bg-emerald-400" />
+              </span>
+            )}
             {presentation.badge}
           </Chip>
         </div>
@@ -344,7 +351,7 @@ export function CurrentFocusCard() {
             ) : null}
           </div>
         </div>
-      </div>
+      </TiltCard>
     </Card>
   );
 }

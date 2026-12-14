@@ -26,7 +26,7 @@ export function ContactSection() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="scroll-mt-20 max-w-5xl mx-auto px-page-margin py-section-sm md:py-section"
+      className="scroll-mt-20 flex flex-col justify-center min-h-[calc(100svh-4rem)] max-w-5xl mx-auto px-page-margin py-section-sm md:py-section"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-start">
         <div className="lg:col-span-6 flex flex-col gap-gutter-sm md:gap-gutter-md">
@@ -48,7 +48,7 @@ export function ContactSection() {
               href={channel.href}
               target={channel.external ? "_blank" : undefined}
               rel={channel.external ? "noopener noreferrer" : undefined}
-              className="flex items-center justify-between gap-gutter-md p-gutter-md rounded border border-outline-variant bg-surface-container-low hover:border-primary transition-colors duration-150 ease-state-change motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="flex items-center justify-between gap-gutter-md p-gutter-md rounded border border-outline-variant bg-surface-container-low card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <div className="flex items-center gap-gutter-md min-w-0">
                 <ChannelIcon id={channel.id} />

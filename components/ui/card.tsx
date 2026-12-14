@@ -6,7 +6,7 @@ const CARD_CLASSES: Record<CardVariant, string> = {
   elevated:
     "rounded-md border border-outline-variant bg-surface-container-low",
   interactive:
-    "group rounded-md border border-outline-variant bg-surface-container-low overflow-hidden transition-transform duration-200 ease-card-hover motion-reduce:transition-none motion-reduce:transform-none hover:-translate-y-0.5 hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+    "group card-hover rounded-md border border-outline-variant bg-surface-container-low overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
 };
 
 interface CardProps {

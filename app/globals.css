@@ -5,6 +5,7 @@
 /* Light theme semantic tokens (default :root) */
 :root {
   --palette-primary: #630ed4;
+  --cursor-glow-opacity: 0.19;
   --palette-on-primary: #ffffff;
   --palette-primary-container: #7c3aed;
   --palette-on-primary-container: #ede0ff;
@@ -28,6 +29,7 @@
 /* Dark theme semantic tokens (default experience via html.dark) */
 .dark {
   --palette-primary: #d2bbff;
+  --cursor-glow-opacity: 0.14;
   --palette-on-primary: #3f008e;
   --palette-primary-container: #7c3aed;
   --palette-on-primary-container: #ede0ff;
@@ -159,6 +161,131 @@
   /* Motion Tokens */
   --ease-state-change: ease-out;
   --ease-card-hover: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.card-hover {
+  transition-property: transform, border-color, box-shadow;
+  transition-duration: 200ms;
+  transition-timing-function: var(--ease-state-change);
+}
+
+.card-hover:hover,
+.card-hover:focus-visible {
+  border-color: var(--palette-primary);
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--palette-primary-container) 20%, transparent);
+}
+
+@media (hover: hover) {
+  .card-hover:hover,
+  .card-hover:focus-visible {
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-hover {
+    transition-property: border-color, box-shadow;
+  }
+
+  .card-hover:hover,
+  .card-hover:focus-visible {
+    transform: none;
+  }
+}
+
+@keyframes hero-reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-reveal-right {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes hero-type {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: calc(25ch + 5px);
+  }
+}
+
+@keyframes hero-cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.hero-reveal {
+  animation: hero-reveal-up 500ms ease-out var(--reveal-delay, 0ms) both;
+}
+
+.hero-reveal--right {
+  --reveal-delay: 400ms;
+  animation-name: hero-reveal-right;
+}
+
+.hero-typing-text {
+  display: inline-block;
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: bottom;
+  animation: hero-type 1.25s steps(25, end) 500ms both;
+}
+
+.hero-typing-cursor {
+  display: inline-block;
+  width: 0.34em;
+  height: 0.13em;
+  margin-left: 0.05em;
+  vertical-align: baseline;
+  background-color: var(--palette-primary-container);
+  opacity: 0;
+  animation: hero-cursor-blink 1s steps(1, end) 1.75s infinite;
+}
+
+.hero-dot-grid {
+  background-image: radial-gradient(rgb(124 58 237 / 5%) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse at center, black 0%, transparent 75%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-reveal,
+  .hero-typing-text,
+  .hero-typing-cursor {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero-typing-text {
+    width: auto;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

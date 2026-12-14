@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { DM_Sans, Geist, Geist_Mono } from "next/font/google";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { CursorGlow } from "@/components/CursorGlow";
 import { THEME_INIT_SCRIPT } from "@/components/theme/use-portfolio-theme";
 import "./globals.css";
 
@@ -45,9 +46,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="bg-surface text-on-surface font-body antialiased transition-colors duration-150 ease-state-change motion-reduce:transition-none">
-        <div className="min-h-screen flex flex-col">
+        <CursorGlow />
+        <div className="relative z-10 min-h-screen flex flex-col">
           <SiteHeader />
-          <main id="top" className="flex-1 flex flex-col">
+          <main id="top" className="scroll-mt-16 flex-1 flex flex-col">
             {children}
           </main>
           <SiteFooter />

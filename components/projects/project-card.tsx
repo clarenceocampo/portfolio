@@ -22,8 +22,8 @@ export function ProjectCard({
 
   return (
     <Link
-      href={`/projects/${project.slug}`}
-      className="group h-full rounded-md border border-outline-variant bg-surface-container-low overflow-hidden flex flex-row md:flex-col items-stretch transition-transform duration-200 ease-card-hover motion-reduce:transition-none motion-reduce:transform-none hover:-translate-y-0.5 hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      href={`/projects/${project.slug}#top`}
+      className="group card-hover h-full rounded-md border border-outline-variant bg-surface-container-low overflow-hidden flex flex-row md:flex-col items-stretch focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
     >
       <MediaPlaceholder variant="card" />
 
