@@ -29,7 +29,7 @@ export function FeaturedProjectsSection() {
         </div>
 
         <Link
-          href="/projects"
+          href="/projects#top"
           className="inline-flex items-center gap-gutter-xs font-label text-label-md text-primary hover:underline shrink-0 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary self-start sm:self-auto"
         >
           <span className="sm:hidden">View all</span>
