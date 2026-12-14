@@ -39,17 +39,33 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`dark scroll-smooth ${dmSans.variable} ${geistSans.variable} ${geistMono.variable}`}
+      className={[
+        "dark",
+        "scroll-smooth",
+        dmSans.variable,
+        geistSans.variable,
+        geistMono.variable,
+      ].join(" ")}
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="bg-surface text-on-surface font-body antialiased transition-colors duration-150 ease-state-change motion-reduce:transition-none">
+        <a
+          href="#top"
+          className="sr-only rounded bg-primary px-gutter-md py-gutter-sm font-body text-label-lg text-on-primary shadow-lg focus:fixed focus:left-2 focus:top-2 focus:z-[60] focus:not-sr-only focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+        >
+          Skip to main content
+        </a>
         <CursorGlow />
         <div className="relative z-10 min-h-screen flex flex-col">
           <SiteHeader />
-          <main id="top" className="scroll-mt-16 flex-1 flex flex-col">
+          <main
+            id="top"
+            tabIndex={-1}
+            className="scroll-mt-16 flex-1 flex flex-col"
+          >
             {children}
           </main>
           <SiteFooter />

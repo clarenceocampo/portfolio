@@ -1,14 +1,10 @@
+import type { PublicRepository } from "@/lib/github";
 
-import { getRepositories } from "@/lib/github";
-
-export async function getFeaturedProject() {
-  const repositories = await getRepositories();
-
-  const activeProjects = repositories.filter((repo) =>
-    repo.topics.includes("portfolio-active")
+export function selectFeaturedProject(repositories: PublicRepository[]) {
+  const activeProjects = repositories.filter((repository) =>
+    repository.topics.includes("portfolio-active"),
   );
 
-  // Only one active project is allowed.
   if (activeProjects.length > 1) {
     return {
       status: "configuration-error" as const,
@@ -17,7 +13,6 @@ export async function getFeaturedProject() {
     };
   }
 
-  // Display the active project first.
   if (activeProjects.length === 1) {
     return {
       status: "active" as const,
@@ -26,21 +21,19 @@ export async function getFeaturedProject() {
     };
   }
 
-  // If no active project exists, find completed projects.
   const completedProjects = repositories
-    .filter((repo) =>
-      repo.topics.includes("portfolio-completed")
+    .filter((repository) =>
+      repository.topics.includes("portfolio-completed"),
     )
-    .sort((a, b) => {
-      const dateA = a.lastUpdated
-        ? new Date(a.lastUpdated).getTime()
+    .sort((first, second) => {
+      const firstDate = first.lastUpdated
+        ? new Date(first.lastUpdated).getTime()
+        : 0;
+      const secondDate = second.lastUpdated
+        ? new Date(second.lastUpdated).getTime()
         : 0;
 
-      const dateB = b.lastUpdated
-        ? new Date(b.lastUpdated).getTime()
-        : 0;
-
-      return dateB - dateA;
+      return secondDate - firstDate;
     });
 
   if (completedProjects.length > 0) {
@@ -51,7 +44,6 @@ export async function getFeaturedProject() {
     };
   }
 
-  // Default state.
   return {
     status: "exploring" as const,
     project: null,

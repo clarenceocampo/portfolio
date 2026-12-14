@@ -32,4 +32,4 @@ npm start         # Start the production server
 - `public/` — Runtime assets, including the Clarence brand assets
 - `.agents/skills/` — Installed agent skills
 
-The GitHub integration reads `GITHUB_TOKEN` and `GITHUB_USERNAME` from the local environment. Keep `.env.local` private and never expose its values in logs or client code.
+The GitHub integration requires GITHUB_USERNAME and reads only its public repositories. GITHUB_TOKEN is optional and remains server-side; it can raise the API rate limit. Keep local environment files private and never expose their values in logs or client code.

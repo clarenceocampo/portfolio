@@ -1,26 +1,29 @@
-
-import { NextResponse } from "next/server";
-import { getFeaturedProject } from "@/lib/projects";
+import { getRepositories } from "@/lib/github";
+import { selectFeaturedProject } from "@/lib/projects";
 
 export async function GET() {
   try {
-    const featuredProject = await getFeaturedProject();
+    const repositories = await getRepositories();
+    const featuredProject = selectFeaturedProject(repositories);
 
-    return NextResponse.json({
+    return Response.json({
       success: true,
       ...featuredProject,
     });
   } catch (error) {
-    console.error("GitHub integration error:", error);
+    console.error(
+      "GitHub integration error:",
+      error instanceof Error ? error.name : "Unknown error",
+    );
 
-    return NextResponse.json(
+    return Response.json(
       {
         success: false,
         status: "error",
         project: null,
         message: "Unable to retrieve GitHub project information.",
       },
-      { status: 500 }
+      { status: 503 },
     );
   }
 }

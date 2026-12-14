@@ -4,6 +4,7 @@
 
 /* Light theme semantic tokens (default :root) */
 :root {
+  color-scheme: light;
   --palette-primary: #630ed4;
   --cursor-glow-opacity: 0.19;
   --palette-on-primary: #ffffff;
@@ -28,6 +29,7 @@
 
 /* Dark theme semantic tokens (default experience via html.dark) */
 .dark {
+  color-scheme: dark;
   --palette-primary: #d2bbff;
   --cursor-glow-opacity: 0.14;
   --palette-on-primary: #3f008e;

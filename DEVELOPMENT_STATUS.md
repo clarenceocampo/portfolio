@@ -1,6 +1,6 @@
 # Development Status
 
-Last verified: 2026-12-14
+Last verified: 2026-12-15
 
 ## Objective and phase
 
@@ -26,7 +26,7 @@ Build a personal full-stack web development portfolio. The project is in the **f
 ## Known issues and blockers
 
 - Project demo links use `#live-demo-placeholder`; source links use the generic GitHub URL.
-- The GitHub card requires a valid server-side `GITHUB_TOKEN` and network access. `GITHUB_USERNAME` is configured but is not used by the authenticated `/user/repos` request.
+- The GitHub card reads only public repositories for GITHUB_USERNAME. GITHUB_TOKEN is optional and server-side; GitHub network access is still required.
 - Google Fonts may fall back when the build or dev environment cannot reach Google Fonts.
 - No confirmed application runtime bug was found during the latest checks.
 
@@ -34,12 +34,13 @@ Build a personal full-stack web development portfolio. The project is in the **f
 
 - Next.js App Router with TypeScript, React 19, Tailwind CSS, Turbopack, cache components, and partial prefetching.
 - Portfolio content remains centralized in `data/portfolio.ts`; project pages are generated from typed static data.
-- GitHub access remains server-side through `app/api/github/route.ts` and `lib/github.ts`; secrets are not exposed to client code.
+- GitHub access remains server-side through app/api/github/route.ts and lib/github.ts. The API fetches public-profile repositories, validates returned fields, and keeps the optional token out of client code.
 - Theme state uses `localStorage` plus cross-tab synchronization through `components/theme/use-portfolio-theme.ts`.
 
 ## Latest validation
 
 - `npm run lint` — passed.
+- Refactor validation (2026-12-15): lint and TypeScript passed. Build was not rerun to avoid Next.js loading local environment files.
 - `npx tsc --noEmit` — passed through the validation run; production build TypeScript phase also passed.
 - `npm run build` — passed; generated `/`, `/projects`, `/projects/[slug]`, and `/api/github`.
 - Development API check — passed: `/api/github` returned HTTP 200 with an active project.
