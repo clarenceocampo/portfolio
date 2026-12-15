@@ -26,6 +26,7 @@ export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const mobileNavId = useId();
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
   const [activeSection, setActiveSection] = useState<string | null>(null);
   const activeSectionRef = useRef<string | null>(null);
 
@@ -74,33 +75,49 @@ export function SiteHeader() {
 
     if (!sections.length || !("IntersectionObserver" in window)) return;
 
-    const sectionRatios = new Map<HTMLElement, number>();
-    const visibilityThreshold = 0.1;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          const section = entry.target as HTMLElement;
-          if (entry.isIntersecting) sectionRatios.set(section, entry.intersectionRatio);
-          else sectionRatios.delete(section);
-        });
+    let observer: IntersectionObserver | null = null;
 
-        const nextActiveSection =
-          sections
-            .filter((section) => (sectionRatios.get(section) ?? 0) >= visibilityThreshold)
-            .sort(
-              (first, second) =>
-                (sectionRatios.get(second) ?? 0) - (sectionRatios.get(first) ?? 0),
-            )[0]?.id ?? null;
+    const observeReadingLine = () => {
+      observer?.disconnect();
 
-        if (activeSectionRef.current === nextActiveSection) return;
-        activeSectionRef.current = nextActiveSection;
-        setActiveSection(nextActiveSection);
-      },
-      { rootMargin: "-64px 0px -40% 0px", threshold: Array.from({ length: 10 }, (_, index) => (index + 1) / 10) },
-    );
+      const viewportHeight = window.innerHeight;
+      const headerBottom = headerRef.current?.getBoundingClientRect().bottom ?? 64;
+      const bandHeight = 2;
+      const readingLine = Math.min(
+        viewportHeight - bandHeight,
+        Math.round(headerBottom + (viewportHeight - headerBottom) * 0.3),
+      );
+      const bottomInset = Math.max(0, viewportHeight - readingLine - bandHeight);
+      const readingPosition = readingLine + bandHeight / 2;
 
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+      observer = new IntersectionObserver(
+        () => {
+          const nextActiveSection =
+            sections.find((section) => {
+              const bounds = section.getBoundingClientRect();
+              return bounds.top <= readingPosition && bounds.bottom > readingPosition;
+            })?.id ?? null;
+
+          if (activeSectionRef.current === nextActiveSection) return;
+          activeSectionRef.current = nextActiveSection;
+          setActiveSection(nextActiveSection);
+        },
+        {
+          rootMargin: `-${readingLine}px 0px -${bottomInset}px 0px`,
+          threshold: 0,
+        },
+      );
+
+      sections.forEach((section) => observer?.observe(section));
+    };
+
+    observeReadingLine();
+    window.addEventListener("resize", observeReadingLine, { passive: true });
+
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", observeReadingLine);
+    };
   }, [pathname]);
 
   // Reset transient drawer state when Next.js <Activity> hides a route.
@@ -123,7 +140,10 @@ export function SiteHeader() {
   }, [menuOpen]);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-outline-variant bg-surface">
+    <header
+      ref={headerRef}
+      className="sticky top-0 z-30 border-b border-outline-variant bg-surface"
+    >
       <div className="max-w-5xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md">
         <Link
           href="/"
@@ -192,19 +212,16 @@ export function SiteHeader() {
             })}
           </nav>
 
-          <button
-            type="button"
-            disabled
-            aria-disabled="true"
-            title="Resume link pending"
-            className="hidden lg:inline-flex items-center justify-center gap-gutter-xs whitespace-nowrap px-gutter-md py-gutter-xs rounded border border-outline-variant bg-surface-container-low text-on-surface-variant font-label text-label-md cursor-not-allowed"
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Open resume in a new tab"
+            className="hidden lg:inline-flex items-center justify-center gap-gutter-xs whitespace-nowrap px-gutter-md py-gutter-xs rounded border border-outline-variant bg-surface-container-low text-on-surface-variant font-label text-label-md transition-colors duration-150 ease-state-change hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <FileText className="w-4 h-4" aria-hidden="true" />
             <span>Resume</span>
-            <span className="text-label-sm px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant">
-              Pending
-            </span>
-          </button>
+          </a>
 
           <Button
             variant="icon"
@@ -262,18 +279,20 @@ export function SiteHeader() {
                 </Link>
               );
             })}
-            <button
-              type="button"
-              disabled
-              aria-disabled="true"
-              className="mt-gutter-xs inline-flex items-center justify-between px-gutter-sm py-gutter-sm rounded border border-outline-variant bg-surface-container text-on-surface-variant font-label text-label-md cursor-not-allowed"
+            <a
+              href="/resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Open resume in a new tab"
+              onClick={() => setMenuOpen(false)}
+              className="mt-gutter-xs inline-flex items-center justify-between px-gutter-sm py-gutter-sm rounded border border-outline-variant bg-surface-container text-on-surface-variant font-label text-label-md cursor-pointer transition-colors duration-150 ease-state-change hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <span className="inline-flex items-center gap-gutter-xs">
                 <FileText className="w-4 h-4" aria-hidden="true" />
                 <span>Resume</span>
               </span>
-              <span className="text-label-sm">Pending</span>
-            </button>
+              <span className="text-label-sm">Open PDF</span>
+            </a>
           </div>
         </nav>
       )}

@@ -19,14 +19,14 @@ function ChannelIcon({ id }: { id: ContactChannel["id"] }) {
 }
 
 /**
- * Contact section with direct channels and a reserved disabled resume slot.
+ * Contact section with direct channels and a downloadable resume link.
  */
 export function ContactSection() {
   return (
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="scroll-mt-20 flex flex-col justify-center min-h-[calc(100svh-4rem)] max-w-5xl mx-auto px-page-margin py-section-sm md:py-section"
+      className="scroll-mt-20 flex flex-col justify-center min-h-[min(40rem,65svh)] max-w-5xl mx-auto px-page-margin py-section-sm"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-start">
         <div className="lg:col-span-6 flex flex-col gap-gutter-sm md:gap-gutter-md">
@@ -68,15 +68,15 @@ export function ContactSection() {
             </a>
           ))}
 
-          <button
-            type="button"
-            disabled
-            aria-disabled="true"
-            className="flex items-center justify-between gap-gutter-md p-gutter-md rounded border border-outline-variant bg-surface-container text-left cursor-not-allowed"
+          <a
+            href="/resume.pdf"
+            download="Clarence-Ocampo-Resume.pdf"
+            aria-label="Download resume PDF"
+            className="flex items-center justify-between gap-gutter-md p-gutter-md rounded border border-outline-variant bg-surface-container text-left cursor-pointer card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <div className="flex items-center gap-gutter-md min-w-0">
               <FileText
-                className="w-5 h-5 text-on-surface-variant shrink-0"
+                className="w-5 h-5 text-primary shrink-0"
                 aria-hidden="true"
               />
               <div className="flex flex-col min-w-0">
@@ -88,10 +88,10 @@ export function ContactSection() {
                 </span>
               </div>
             </div>
-            <span className="font-label text-label-sm text-on-surface-variant shrink-0">
+            <span className="font-label text-label-sm text-primary shrink-0">
               {CONTACT_CONTENT.resumeSlot.status}
             </span>
-          </button>
+          </a>
         </div>
       </div>
     </section>

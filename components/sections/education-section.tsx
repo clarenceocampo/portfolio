@@ -10,7 +10,7 @@ export function EducationSection() {
     <section
       id="education"
       aria-labelledby="education-heading"
-      className="scroll-mt-20 max-w-5xl mx-auto px-page-margin py-section-sm md:py-section border-b border-outline-variant"
+      className="scroll-mt-20 max-w-5xl w-full mx-auto px-page-margin py-section-sm md:py-section border-b border-outline-variant"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-start">
         <div className="lg:col-span-5 flex flex-col gap-gutter-sm md:gap-gutter-md">

@@ -1,7 +1,9 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { DM_Sans, Geist, Geist_Mono } from "next/font/google";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { BackToTopButton } from "@/components/layout/back-to-top-button";
 import { SiteHeader } from "@/components/layout/site-header";
+import { HomeScrollRestoration } from "@/components/layout/home-scroll-restoration";
 import { CursorGlow } from "@/components/CursorGlow";
 import { THEME_INIT_SCRIPT } from "@/components/theme/use-portfolio-theme";
 import "./globals.css";
@@ -25,7 +27,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Clarence Ocampo — Full-Stack Development Portfolio",
+  title: "Clarence Ocampo â€” Full-Stack Development Portfolio",
   description:
     "Personal full-stack web development portfolio documenting software designed, shipped, and maintained by Clarence Ocampo.",
   icons: {
@@ -59,6 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to main content
         </a>
         <CursorGlow />
+        <HomeScrollRestoration />
         <div className="relative z-10 min-h-screen flex flex-col">
           <SiteHeader />
           <main
@@ -69,6 +72,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {children}
           </main>
           <SiteFooter />
+          <BackToTopButton />
         </div>
       </body>
     </html>

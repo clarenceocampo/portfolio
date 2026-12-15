@@ -5,7 +5,7 @@ import { PROJECTS } from "@/data/portfolio";
 export const metadata: Metadata = {
   title: "All Projects — Clarence Ocampo",
   description:
-    "Complete archive of personal full-stack and frontend software builds, filterable by focus area.",
+    "Project portfolio of Clarence Ocampo.",
 };
 
 export default function ProjectsPage() {

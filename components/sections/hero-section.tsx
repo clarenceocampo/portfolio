@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { GitHubIcon, LinkedInIcon } from "@/components/icons";
 import { CurrentFocusCard } from "@/components/sections/current-focus-card";
+import { GetInTouchLink } from "@/components/sections/get-in-touch-link";
 import { ActionLink } from "@/components/ui/button";
 import { CONTACT_CONTENT, SITE_META } from "@/data/portfolio";
 
@@ -26,7 +27,7 @@ export function HeroSection() {
   return (
     <section
       aria-labelledby="intro-heading"
-      className="hero-section relative isolate min-h-[calc(100svh-4rem)] max-w-5xl mx-auto px-page-margin py-section-sm flex items-center border-b border-outline-variant"
+      className="hero-section relative isolate min-h-[min(56rem,calc(100svh-4rem))] max-w-5xl w-full mx-auto px-page-margin py-section-sm flex items-center border-b border-outline-variant"
     >
       <div
         aria-hidden="true"
@@ -66,14 +67,10 @@ export function HeroSection() {
             >
               View projects
             </ActionLink>
-            <ActionLink
-              href="#contact"
-              variant="secondary"
+            <GetInTouchLink
               className="hero-reveal"
               style={revealDelay("240ms")}
-            >
-              Get in touch
-            </ActionLink>
+            />
 
             <span
               aria-hidden="true"

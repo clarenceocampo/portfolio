@@ -64,17 +64,24 @@ export const CURRENT_FOCUS = {
 export const ABOUT_CONTENT = {
   heading: "About",
   paragraphs: [
-    "I am focused on building practical personal software to strengthen my engineering fundamentals across the frontend, backend, and relational data modeling. My goal is to grow as a full-stack developer by shipping complete, well-documented projects rather than isolated exercises.",
-    "Every project featured here is a personal build with its problem statement, implementation choices, and source code open for review.",
+    "I am focused on building practical personal software to strengthen my engineering fundamentals across the frontend, backend, and relational data modeling.",
+    "My goal is to grow as a full-stack developer by shipping complete, well-documented projects rather than isolated exercises.",
   ],
-  learningStackHeading: "Planned learning stack",
-  learningStackSubheading: "Core tools targeted for upcoming personal projects",
-  learningStack: [
-    { name: "Next.js (App Router)", primary: true },
-    { name: "React", primary: false },
-    { name: "TypeScript", primary: false },
-    { name: "Tailwind CSS", primary: false },
-    { name: "PostgreSQL", primary: false },
+  projectStatement:
+    "Every project featured here is a personal build with its problem statement, implementation choices, and source code open for review.",
+  learningStackHeading: "Tech stack",
+  learningStackSubheading: "Core tools for my personal projects",
+  stackGroups: [
+    {
+      label: "Frontend",
+      items: ["Next.js (App Router)", "React", "TypeScript", "Tailwind CSS"],
+    },
+    { label: "Data", items: ["PostgreSQL"] },
+  ],
+  details: [
+    { label: "Focus", value: "Full-stack web apps" },
+    { label: "Approach", value: "Complete, documented projects" },
+    { label: "Source", value: "Open for review" },
   ],
 } as const;
 
@@ -91,7 +98,6 @@ export const EDUCATION_ITEMS: EducationItem[] = [
       "Data Structures & Algorithms",
       "Database Systems",
       "Web Application Development",
-      "Software Engineering",
     ],
     highlighted: true,
   },
@@ -142,121 +148,13 @@ export const CONTACT_CONTENT = {
   ] satisfies ContactChannel[],
   resumeSlot: {
     label: "Resume",
-    description: "Reserved — link will be added once ready",
-    status: "Pending",
-    ready: false,
+    description: "Download a PDF copy of my resume",
+    status: "Download PDF",
+    ready: true,
   },
 } as const;
 
-export const PROJECTS: ProjectItem[] = [
-  {
-    slug: "study-task-planner",
-    title: "Study & Task Planner",
-    category: "full-stack",
-    featured: true,
-    eyebrow: "Sample Project Detail Template",
-    summary:
-      "Sample project slot: a structured planner for organizing weekly goals, daily tasks, and progress notes with persistent storage.",
-    mobileSummary:
-      "Weekly study goals, daily tasks, and progress notes with persistent storage.",
-    problemStatement:
-      "Many general-purpose task apps feel overloaded when all you need is a clear weekly plan and a place to record what you actually learned. This template demonstrates how each completed project explains the concrete problem it solves and how the user interacts with it.",
-    features: [
-      "Structured relational schema for tasks, weekly milestones, and study notes using PostgreSQL.",
-      "Server-rendered App Router pages paired with focused client interactions for quick status updates.",
-      "Accessible keyboard navigation and high-contrast status indicators without unnecessary visual noise.",
-    ],
-    technologies: [
-      { name: "Next.js", primary: true },
-      { name: "React" },
-      { name: "TypeScript" },
-      { name: "Tailwind CSS" },
-      { name: "PostgreSQL" },
-    ],
-    isTemplate: true,
-    liveDemoHref: "#live-demo-placeholder",
-    sourceCodeHref: "https://github.com",
-  },
-  {
-    slug: "snippet-bookmark-vault",
-    title: "Snippet & Bookmark Vault",
-    category: "frontend",
-    featured: true,
-    eyebrow: "Sample Project Detail Template",
-    summary:
-      "Sample project slot: a searchable personal utility for tagging technical references and reusable code snippets.",
-    mobileSummary:
-      "Searchable utility for tagging technical references and reusable code snippets.",
-    problemStatement:
-      "Technical references and small code patterns often get lost across browser tabs and scattered notes. This project slot models a fast, keyboard-accessible personal index organized by tag and language.",
-    features: [
-      "Instant client-side filtering across title, tags, and snippet language without page reloads.",
-      "Clean, copy-friendly monospaced code blocks with clear empty and filtered states.",
-      "Accessible tag pills and focus-visible keyboard controls throughout the workspace.",
-    ],
-    technologies: [
-      { name: "TypeScript", primary: true },
-      { name: "Tailwind CSS" },
-      { name: "React" },
-    ],
-    isTemplate: true,
-    liveDemoHref: "#live-demo-placeholder",
-    sourceCodeHref: "https://github.com",
-  },
-  {
-    slug: "expense-budget-tracker",
-    title: "Expense & Budget Tracker",
-    category: "full-stack",
-    featured: true,
-    eyebrow: "Sample Project Detail Template",
-    summary:
-      "Sample project slot: a personal finance tracker with recurring categories, monthly summaries, and database persistence.",
-    mobileSummary:
-      "Personal finance tracker with recurring categories, monthly summaries, and database persistence.",
-    problemStatement:
-      "Spreadsheets work well early on but quickly become error-prone when categorizing recurring expenses across months. This slot documents a straightforward full-stack ledger backed by relational tables.",
-    features: [
-      "Normalized tables for accounts, categories, and monthly transactions in PostgreSQL.",
-      "Typed API handlers and validation boundaries for creating and categorizing entries.",
-      "Clear monthly breakdown summaries built with minimal, high-legibility typography.",
-    ],
-    technologies: [
-      { name: "Next.js", primary: true },
-      { name: "PostgreSQL" },
-      { name: "TypeScript" },
-      { name: "Tailwind CSS" },
-    ],
-    isTemplate: true,
-    liveDemoHref: "#live-demo-placeholder",
-    sourceCodeHref: "https://github.com",
-  },
-  {
-    slug: "markdown-notes-workspace",
-    title: "Markdown Notes Workspace",
-    category: "frontend",
-    featured: true,
-    eyebrow: "Sample Project Detail Template",
-    summary:
-      "Sample project slot: a keyboard-friendly note editor with live preview, tag filtering, and local persistence.",
-    mobileSummary:
-      "Keyboard-friendly note editor with live preview, tag filtering, and local persistence.",
-    problemStatement:
-      "Writing technical notes should feel immediate without waiting on heavy cloud sync or complex formatting toolbars. This template slot highlights a focused Markdown editor with split preview and tag organization.",
-    features: [
-      "Side-by-side Markdown input and rendered preview with predictable typography.",
-      "Tag-based note filtering and local browser persistence for offline drafting.",
-      "Full light and dark theme parity with reduced-motion-safe transitions.",
-    ],
-    technologies: [
-      { name: "React", primary: true },
-      { name: "TypeScript" },
-      { name: "Tailwind CSS" },
-    ],
-    isTemplate: true,
-    liveDemoHref: "#live-demo-placeholder",
-    sourceCodeHref: "https://github.com",
-  },
-];
+export const PROJECTS: ProjectItem[] = [];
 
 export const NAV_LINKS = [
   { label: "Projects", href: "/#projects" },
