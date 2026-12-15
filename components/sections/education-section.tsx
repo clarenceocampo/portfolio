@@ -58,7 +58,7 @@ export function EducationSection() {
                       <h3 className="font-title text-title-lg text-on-surface pt-gutter-xs">
                         {item.title}
                       </h3>
-                      <p className="font-body text-body-sm text-on-surface-variant">
+                      <p className="font-body text-body-sm leading-relaxed text-on-surface-variant">
                         {item.organization}
                       </p>
                     </div>
@@ -67,7 +67,7 @@ export function EducationSection() {
                       <span className="font-label text-label-sm uppercase tracking-wider text-primary">
                         {item.detailsLabel}
                       </span>
-                      <p className="font-body text-body-sm text-on-surface-variant text-pretty">
+                      <p className="font-body text-body-sm leading-relaxed text-on-surface-variant text-pretty">
                         {item.details.join(" · ")}
                       </p>
                     </div>

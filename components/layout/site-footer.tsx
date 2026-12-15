@@ -24,7 +24,7 @@ export function SiteFooter() {
 
         <div>
           <span className="font-label text-label-sm text-on-surface-variant">
-            &copy; <CurrentYear initialYear={new Date().getFullYear()} /> {SITE_META.fullName}. All rights reserved.
+            &copy; <CurrentYear /> {SITE_META.fullName}. All rights reserved.
           </span>
         </div>
       </div>

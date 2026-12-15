@@ -16,13 +16,25 @@ type RemoteProjectStatus =
 
 type ProjectStatus = RemoteProjectStatus | "loading";
 
+interface GitHubTechnology {
+  name: string;
+  category: string;
+  source: string;
+}
+
 interface GitHubProject {
   name: string;
   description: string | null;
   url: string;
   language: string | null;
+  languages: string[];
+  technologies: GitHubTechnology[];
   topics: string[];
   lastUpdated: string | null;
+  updatedAt: string | null;
+  defaultBranch: string | null;
+  readmeSummary: string | null;
+  monorepoDetected: boolean;
 }
 
 interface GitHubProjectResponse {
@@ -32,27 +44,9 @@ interface GitHubProjectResponse {
   message: string | null;
 }
 
-const TECHNOLOGY_LABELS: Record<string, string> = {
-  next: "Next.js",
-  nextjs: "Next.js",
-  react: "React",
-  typescript: "TypeScript",
-  ts: "TypeScript",
-  javascript: "JavaScript",
-  js: "JavaScript",
-  postgresql: "PostgreSQL",
-  postgres: "PostgreSQL",
-  tailwind: "Tailwind CSS",
-  tailwindcss: "Tailwind CSS",
-  node: "Node.js",
-  nodejs: "Node.js",
-  express: "Express",
-  expressjs: "Express",
-  mongodb: "MongoDB",
-  mongo: "MongoDB",
-  prisma: "Prisma",
-  docker: "Docker",
-};
+const PORTFOLIO_DESCRIPTION =
+  "A responsive dark and light portfolio with project filtering and scroll-aware navigation.";
+const PORTFOLIO_TECHNOLOGIES = ["Next.js", "React", "TypeScript", "Tailwind CSS"];
 
 const PROJECT_STATUS_PRESENTATION: Record<
   ProjectStatus,
@@ -68,38 +62,6 @@ const PROJECT_STATUS_PRESENTATION: Record<
     badge: "Unavailable",
   },
 };
-
-function normalizeTechnology(value: string) {
-  return value.toLowerCase().replace(/[^a-z0-9]/g, "");
-}
-
-function getTechnologyLabels(project: GitHubProject) {
-  const technologies: string[] = [];
-  const seen = new Set<string>();
-
-  const addTechnology = (value: string | null) => {
-    if (!value) return;
-
-    const normalizedValue = normalizeTechnology(value);
-    const label = TECHNOLOGY_LABELS[normalizedValue] ?? value;
-    const normalizedLabel = normalizeTechnology(label);
-
-    if (seen.has(normalizedLabel)) return;
-
-    seen.add(normalizedLabel);
-    technologies.push(label);
-  };
-
-  addTechnology(project.language);
-
-  for (const topic of project.topics) {
-    const label = TECHNOLOGY_LABELS[normalizeTechnology(topic)];
-    if (label) addTechnology(label);
-  }
-
-  return technologies.slice(0, 3);
-}
-
 function formatActivityDate(date: string | null) {
   if (!date) return "Not available";
 
@@ -141,16 +103,39 @@ function parseProject(value: unknown): GitHubProject | null {
     return null;
   }
 
+  const technologies = Array.isArray(value.technologies)
+    ? value.technologies.flatMap((technology): GitHubTechnology[] => {
+        if (!isRecord(technology) || typeof technology.name !== "string") {
+          return [];
+        }
+        return [{
+          name: technology.name,
+          category: typeof technology.category === "string" ? technology.category : "tools",
+          source: typeof technology.source === "string" ? technology.source : "language",
+        }];
+      })
+    : [];
+
   return {
-    name: value.name,
+    name: value.name.toLowerCase() === "portfolio" ? "Portfolio" : value.name,
     description: typeof value.description === "string" ? value.description : null,
     url: value.url,
     language: typeof value.language === "string" ? value.language : null,
+    languages: Array.isArray(value.languages)
+      ? value.languages.filter((language): language is string => typeof language === "string")
+      : typeof value.language === "string" ? [value.language] : [],
+    technologies,
     topics: Array.isArray(value.topics)
       ? value.topics.filter((topic): topic is string => typeof topic === "string")
       : [],
     lastUpdated:
       typeof value.lastUpdated === "string" ? value.lastUpdated : null,
+    updatedAt: typeof value.updatedAt === "string" ? value.updatedAt : null,
+    defaultBranch:
+      typeof value.defaultBranch === "string" ? value.defaultBranch : null,
+    readmeSummary:
+      typeof value.readmeSummary === "string" ? value.readmeSummary : null,
+    monorepoDetected: value.monorepoDetected === true,
   };
 }
 
@@ -235,25 +220,18 @@ export function CurrentFocusCard() {
           : CURRENT_FOCUS.title);
 
   const description =
-    project?.description ??
-    (status === "loading"
-      ? "Checking GitHub for the current project."
-      : status === "exploring"
-        ? response?.message ?? "Currently exploring new ideas and projects."
-        : status === "configuration-error"
-          ? response?.message ??
-            "Add exactly one portfolio-active or portfolio-completed repository topic."
-          : CURRENT_FOCUS.description);
-
-  const technologyLabels = project
-    ? getTechnologyLabels(project)
-    : status === "loading"
-      ? ["Loading technology details"]
-      : status === "configuration-error"
-        ? ["Configuration required"]
-        : isUnavailable
-          ? [CURRENT_FOCUS.details[0].value]
-          : ["No featured project selected"];
+    project?.name === "Portfolio"
+      ? PORTFOLIO_DESCRIPTION
+      : project?.description?.trim() ||
+        project?.readmeSummary ||
+        (status === "loading"
+          ? "Checking GitHub for the current project."
+          : status === "exploring"
+            ? response?.message ?? "Currently exploring new ideas and projects."
+            : status === "configuration-error"
+              ? response?.message ??
+                "Add exactly one portfolio-active or portfolio-completed repository topic."
+              : CURRENT_FOCUS.description);
 
   const activityLabel = project
     ? formatActivityDate(project.lastUpdated)
@@ -268,10 +246,14 @@ export function CurrentFocusCard() {
     >
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-1 bg-primary"
+        className="absolute inset-x-0 top-0 h-0.5"
+        style={{
+          background:
+            "linear-gradient(90deg, transparent 0%, var(--color-primary) 30%, var(--color-primary) 70%, transparent 100%)",
+        }}
       />
       <TiltCard className="flex flex-col gap-gutter-lg">
-        <div className="flex flex-wrap items-start justify-between gap-gutter-sm md:gap-gutter-md">
+        <div className="flex flex-wrap items-center justify-between gap-gutter-sm md:gap-gutter-md">
           <div className="flex items-center gap-gutter-sm min-w-0">
             <Code2
               className="w-4 h-4 text-primary shrink-0"
@@ -283,7 +265,7 @@ export function CurrentFocusCard() {
           </div>
           <Chip
             variant={isActive ? "success" : "neutral"}
-            className={`${isActive ? "gap-1.5" : ""} ${
+            className={`${isActive ? "gap-1.5" : ""} whitespace-nowrap ${
               isCompleted
                 ? "text-primary border-primary/30"
                 : isUnavailable
@@ -292,9 +274,9 @@ export function CurrentFocusCard() {
             }`}
           >
             {isActive && (
-              <span aria-hidden="true" className="relative flex h-2 w-2">
+              <span aria-hidden="true" className="relative flex h-[7px] w-[7px]">
                 <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-700/60 dark:bg-emerald-400/60 motion-reduce:hidden animate-ping" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-700 dark:bg-emerald-400" />
+                <span className="relative inline-flex h-[7px] w-[7px] rounded-full bg-emerald-700 dark:bg-emerald-400" />
               </span>
             )}
             {presentation.badge}
@@ -302,55 +284,50 @@ export function CurrentFocusCard() {
         </div>
 
         <div className="flex flex-col gap-gutter-xs">
-          <h2 className="font-title text-title-lg text-on-surface text-balance">
+          <h2 className="font-title text-headline-md text-on-surface text-balance">
             {title}
           </h2>
-          <p className="font-body text-body-sm text-on-surface-variant text-pretty">
+          <p className="font-body text-body-sm leading-relaxed text-on-surface-variant text-pretty">
             {description}
           </p>
         </div>
 
-        <div className="border-t border-outline-variant pt-gutter-md flex flex-col gap-gutter-md sm:flex-row sm:items-end sm:justify-between sm:gap-gutter-lg">
-          <div className="flex flex-col gap-gutter-sm min-w-0">
-            <span className="font-label text-label-sm uppercase tracking-wider text-primary">
-              Technologies
-            </span>
-            <div className="flex flex-wrap gap-gutter-xs">
-              {technologyLabels.map((technology, index) => (
-                <Chip
-                  key={technology}
-                  variant={index === 0 ? "primary-tint" : "neutral"}
-                >
-                  {technology}
-                </Chip>
-              ))}
-            </div>
-            <span className="font-body text-body-sm text-on-surface-variant">
-              {isActive || isCompleted
-                ? "Last activity"
-                : status === "loading"
-                  ? "Fetching activity"
-                  : "Status detail"}
-            </span>
-          </div>
-
-          <div className="flex items-center justify-between gap-gutter-md shrink-0">
-            <span className="font-label text-label-sm text-on-surface-variant">
-              {activityLabel}
-            </span>
-            {project && (isActive || isCompleted) ? (
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Open ${project.name} on GitHub`}
-                className="inline-flex items-center justify-center w-6 h-6 rounded text-on-surface-variant hover:text-primary transition-colors duration-150 ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        <div className="flex flex-col gap-gutter-sm min-w-0">
+          <span className="font-label text-label-sm uppercase tracking-wider text-primary">
+            Technologies
+          </span>
+          <div className="flex flex-wrap gap-gutter-xs">
+            {PORTFOLIO_TECHNOLOGIES.map((technology) => (
+              <Chip
+                key={technology}
+                className="rounded-full border-outline-variant bg-surface-container-high px-2.5 py-0.5 text-label-sm"
               >
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-              </a>
-            ) : null}
+                {technology}
+              </Chip>
+            ))}
           </div>
         </div>
+
+        {project && (isActive || isCompleted) ? (
+          <a
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Open ${project.name} activity on GitHub`}
+            className="group -mx-gutter-md -mb-gutter-md -mt-gutter-sm flex items-center gap-1.5 border-t border-outline-variant bg-surface-container px-gutter-md py-3 text-body-sm text-on-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary md:-mx-gutter-lg md:-mb-gutter-lg md:px-gutter-lg"
+          >
+            <span>
+              Last activity ·{" "}
+              <span className="text-primary group-hover:underline group-focus-visible:underline">
+                {activityLabel}
+              </span>
+            </span>
+            <ArrowUpRight
+              className="h-4 w-4 text-primary transition-transform duration-state-change ease-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-focus-visible:translate-x-0.5 group-focus-visible:-translate-y-0.5"
+              aria-hidden="true"
+            />
+          </a>
+        ) : null}
       </TiltCard>
     </Card>
   );

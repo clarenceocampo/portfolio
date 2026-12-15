@@ -27,10 +27,10 @@ export function ProjectCard({
     >
       <MediaPlaceholder variant="card" />
 
-      <div className="flex-1 min-w-0 p-gutter-sm sm:p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-xs md:gap-gutter-md justify-between">
+      <div className="flex-1 min-w-0 p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md justify-between">
         <div className="flex flex-col gap-gutter-xs md:gap-gutter-sm">
           <div className="flex items-start justify-between gap-gutter-sm md:gap-gutter-md">
-            <HeadingTag className="font-title text-title-md md:text-title-lg text-on-surface">
+            <HeadingTag className="font-title text-title-lg text-on-surface">
               {project.title}
             </HeadingTag>
             <span className="inline-flex items-center gap-gutter-xs font-label text-label-md text-primary shrink-0">
@@ -42,7 +42,7 @@ export function ProjectCard({
             </span>
           </div>
 
-          <p className="font-body text-body-sm text-on-surface-variant line-clamp-2 md:line-clamp-none text-pretty">
+          <p className="font-body text-body-sm leading-relaxed text-on-surface-variant line-clamp-2 md:line-clamp-none text-pretty">
             {project.summary}
           </p>
         </div>

@@ -1,28 +1,17 @@
-﻿"use client";
+import { cacheLife } from "next/cache";
 
-import { useSyncExternalStore } from "react";
+export async function CurrentYear() {
+  "use cache";
+  cacheLife("hours");
 
-type CurrentYearProps = {
-  initialYear: number;
-};
+  const year = new Date().getFullYear();
 
-function subscribeToYearChange(onYearChange: () => void) {
-  const now = new Date();
-  const nextYear = new Date(now.getFullYear() + 1, 0, 1);
-  const timeout = window.setTimeout(
-    onYearChange,
-    nextYear.getTime() - now.getTime(),
+  return (
+    <time
+      dateTime={String(year)}
+      className="inline-block min-w-[4ch] text-right tabular-nums"
+    >
+      {year}
+    </time>
   );
-
-  return () => window.clearTimeout(timeout);
-}
-
-export function CurrentYear({ initialYear }: CurrentYearProps) {
-  const year = useSyncExternalStore(
-    subscribeToYearChange,
-    () => new Date().getFullYear(),
-    () => initialYear,
-  );
-
-  return <time dateTime={String(year)}>{year}</time>;
 }

@@ -48,12 +48,12 @@ export function ContactSection() {
               href={channel.href}
               target={channel.external ? "_blank" : undefined}
               rel={channel.external ? "noopener noreferrer" : undefined}
-              className="flex items-center justify-between gap-gutter-md p-gutter-md rounded border border-outline-variant bg-surface-container-low card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="flex items-center justify-between gap-gutter-md p-gutter-md md:p-gutter-lg rounded-md border border-outline-variant bg-surface-container-low card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <div className="flex items-center gap-gutter-md min-w-0">
                 <ChannelIcon id={channel.id} />
-                <div className="flex flex-col min-w-0">
-                  <span className="font-title text-title-md text-on-surface">
+                <div className="flex flex-col gap-gutter-xs min-w-0">
+                  <span className="font-title text-title-lg text-on-surface">
                     {channel.label}
                   </span>
                   <span className="font-label text-label-sm text-on-surface-variant truncate">
@@ -72,15 +72,15 @@ export function ContactSection() {
             href="/resume.pdf"
             download="Clarence-Ocampo-Resume.pdf"
             aria-label="Download resume PDF"
-            className="flex items-center justify-between gap-gutter-md p-gutter-md rounded border border-outline-variant bg-surface-container text-left cursor-pointer card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="flex items-center justify-between gap-gutter-md p-gutter-md md:p-gutter-lg rounded-md border border-outline-variant bg-surface-container text-left cursor-pointer card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <div className="flex items-center gap-gutter-md min-w-0">
               <FileText
                 className="w-5 h-5 text-primary shrink-0"
                 aria-hidden="true"
               />
-              <div className="flex flex-col min-w-0">
-                <span className="font-title text-title-md text-on-surface">
+              <div className="flex flex-col gap-gutter-xs min-w-0">
+                <span className="font-title text-title-lg text-on-surface">
                   {CONTACT_CONTENT.resumeSlot.label}
                 </span>
                 <span className="font-label text-label-sm text-on-surface-variant">

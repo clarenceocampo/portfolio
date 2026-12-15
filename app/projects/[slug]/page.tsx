@@ -12,8 +12,13 @@ interface ProjectDetailPageProps {
   params: Promise<{ slug: string }>;
 }
 
+const EMPTY_PROJECT_SLUG = "__empty_project_list__";
+
 export function generateStaticParams() {
-  return PROJECTS.map((project) => ({ slug: project.slug }));
+  // Cache Components needs a sample param at build time; this never resolves to a project.
+  return PROJECTS.length > 0
+    ? PROJECTS.map((project) => ({ slug: project.slug }))
+    : [{ slug: EMPTY_PROJECT_SLUG }];
 }
 
 export async function generateMetadata({
@@ -116,7 +121,7 @@ export default async function ProjectDetailPage({
                 <h3 className="font-title text-title-lg text-on-surface">
                   Technologies used
                 </h3>
-                <p className="font-body text-body-sm text-on-surface-variant">
+                <p className="font-body text-body-sm leading-relaxed text-on-surface-variant">
                   Listed only when used in this build
                 </p>
               </header>

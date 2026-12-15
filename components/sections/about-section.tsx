@@ -37,7 +37,7 @@ export function AboutSection() {
             <h3 className="font-title text-title-lg text-on-surface">
               {ABOUT_CONTENT.learningStackHeading}
             </h3>
-            <p className="font-body text-body-sm text-on-surface-variant">
+            <p className="font-body text-body-sm leading-relaxed text-on-surface-variant">
               {ABOUT_CONTENT.learningStackSubheading}
             </p>
           </header>

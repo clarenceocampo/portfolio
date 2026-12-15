@@ -1,14 +1,18 @@
-import { getRepositories } from "@/lib/github";
+import { getRepositories, enrichRepository } from "@/lib/github";
 import { selectFeaturedProject } from "@/lib/projects";
 
 export async function GET() {
   try {
     const repositories = await getRepositories();
-    const featuredProject = selectFeaturedProject(repositories);
+    const selection = selectFeaturedProject(repositories);
+    const project = selection.project
+      ? await enrichRepository(selection.project)
+      : null;
 
     return Response.json({
       success: true,
-      ...featuredProject,
+      ...selection,
+      project,
     });
   } catch (error) {
     console.error(
