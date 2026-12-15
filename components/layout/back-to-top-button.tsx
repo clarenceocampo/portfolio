@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useState } from "react";
 import { ArrowUp } from "lucide-react";
@@ -38,7 +38,7 @@ export function BackToTopButton() {
       type="button"
       aria-label="Back to top"
       onClick={scrollToTop}
-      className="fixed bottom-gutter-md right-page-margin z-20 inline-flex h-11 w-11 items-center justify-center rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant shadow-md transition-colors duration-150 ease-state-change hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      className="fixed bottom-gutter-md right-page-margin z-20 inline-flex cursor-pointer h-11 w-11 items-center justify-center rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant shadow-md transition-colors duration-150 ease-state-change hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
     >
       <ArrowUp className="h-5 w-5" aria-hidden="true" />
     </button>
