@@ -46,7 +46,6 @@ interface GitHubProjectResponse {
 
 const PORTFOLIO_DESCRIPTION =
   "A responsive dark and light portfolio with project filtering and scroll-aware navigation.";
-const PORTFOLIO_TECHNOLOGIES = ["Next.js", "React", "TypeScript", "Tailwind CSS"];
 
 const PROJECT_STATUS_PRESENTATION: Record<
   ProjectStatus,
@@ -233,6 +232,8 @@ export function CurrentFocusCard() {
                 "Add exactly one portfolio-active or portfolio-completed repository topic."
               : CURRENT_FOCUS.description);
 
+  const technologies = project?.technologies.map((technology) => technology.name) ?? [];
+
   const activityLabel = project
     ? formatActivityDate(project.lastUpdated)
     : status === "loading"
@@ -297,7 +298,7 @@ export function CurrentFocusCard() {
             Technologies
           </span>
           <div className="flex flex-wrap gap-gutter-xs">
-            {PORTFOLIO_TECHNOLOGIES.map((technology) => (
+            {technologies.map((technology) => (
               <Chip
                 key={technology}
                 className="rounded-full border-outline-variant bg-surface-container-high px-2.5 py-0.5 text-label-sm"
