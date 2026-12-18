@@ -7,7 +7,7 @@ import {
 
 const GITHUB_API = "https://api.github.com";
 const USERNAME_PATTERN = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/;
-const CACHE_SECONDS = 1800;
+const CACHE_SECONDS = 600;
 const MAX_INSPECTED_FILES = 12;
 
 interface GitHubRepositoryPayload {
@@ -41,6 +41,7 @@ export interface PublicRepository {
 }
 
 export interface EnrichedRepository extends PublicRepository {
+  githubDescription: string | null;
   languages: string[];
   technologies: DetectedTechnology[];
   readmeSummary: string | null;
@@ -273,6 +274,7 @@ export async function enrichRepository(
   const fallbackLanguages = repository.language ? [repository.language] : [];
   const fallback: EnrichedRepository = {
     ...repository,
+    githubDescription: repository.description,
     languages: fallbackLanguages,
     technologies: detectTechnologies({
       languages: fallbackLanguages,
@@ -323,16 +325,19 @@ export async function enrichRepository(
           entry.type === "dir" && ["apps", "packages"].includes(entry.name.toLowerCase()),
       ) || hasWorkspaceConfiguration(files);
     const readme = files.find((file) => file.name.toLowerCase() === "readme.md");
+    const readmeSummary = readme ? summarizeReadme(readme.content) : null;
 
     return {
       ...repository,
+      description: readmeSummary ?? repository.description,
+      githubDescription: repository.description,
       languages: resolvedLanguages,
       technologies: detectTechnologies({
         languages: resolvedLanguages,
         topics: repository.topics,
         files,
       }),
-      readmeSummary: readme ? summarizeReadme(readme.content) : null,
+      readmeSummary,
       monorepoDetected,
     };
   } catch {

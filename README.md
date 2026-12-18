@@ -1,5 +1,8 @@
 # Clarence Ocampo Portfolio
 
+## Overview
+A personal portfolio built with Next.js and TypeScript to present my background, education, and contact information. It also reads public GitHub repository data to show a featured project status, activity, and detected technologies.
+
 This repository contains the Next.js portfolio application. The repository root is also the application root.
 
 ## Getting started

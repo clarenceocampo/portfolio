@@ -44,9 +44,6 @@ interface GitHubProjectResponse {
   message: string | null;
 }
 
-const PORTFOLIO_DESCRIPTION =
-  "A responsive dark and light portfolio with project filtering and scroll-aware navigation.";
-
 const PROJECT_STATUS_PRESENTATION: Record<
   ProjectStatus,
   { heading: string; badge: string }
@@ -218,19 +215,18 @@ export function CurrentFocusCard() {
           ? "Project configuration needs attention"
           : CURRENT_FOCUS.title);
 
-  const description =
-    project?.name === "Portfolio"
-      ? PORTFOLIO_DESCRIPTION
-      : project?.description?.trim() ||
-        project?.readmeSummary ||
-        (status === "loading"
-          ? "Checking GitHub for the current project."
-          : status === "exploring"
-            ? response?.message ?? "Currently exploring new ideas and projects."
-            : status === "configuration-error"
-              ? response?.message ??
-                "Add exactly one portfolio-active or portfolio-completed repository topic."
-              : CURRENT_FOCUS.description);
+  const description = project
+    ? project.readmeSummary?.trim() ||
+      project.description?.trim() ||
+      "Project overview is not available yet."
+    : status === "loading"
+      ? "Checking GitHub for the current project."
+      : status === "exploring"
+        ? response?.message ?? "Currently exploring new ideas and projects."
+        : status === "configuration-error"
+          ? response?.message ??
+            "Add exactly one portfolio-active or portfolio-completed repository topic."
+          : CURRENT_FOCUS.description;
 
   const technologies = project?.technologies.map((technology) => technology.name) ?? [];
 

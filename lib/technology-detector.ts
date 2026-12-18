@@ -327,28 +327,40 @@ export function detectTechnologies({
 }
 
 export function summarizeReadme(readme: string): string | null {
-  const withoutComments = readme.replace(/<!--[\s\S]*?-->/g, "");
-  const paragraphs = withoutComments.split(/\n\s*\n/);
+  const lines = readme.replace(/<!--[\s\S]*?-->/g, "").split(/\r?\n/);
+  const overviewHeading =
+    /^#{1,6}\s+(?:project\s+)?overview\s*#*\s*$|^#{1,6}\s+about(?:\s+(?:the|this)\s+project)?\s*#*\s*$/i;
+  const headingIndex = lines.findIndex((line) => overviewHeading.test(line.trim()));
 
-  for (const paragraph of paragraphs) {
-    const candidate = paragraph
-      .split(/\r?\n/)
-      .filter((line) => !/^\s*(?:#|!\[|\[!|```|<)/.test(line))
-      .join(" ")
-      .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
-      .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
-      .replace(/[`*_~>#]/g, "")
-      .replace(/<[^>]*>/g, "")
-      .replace(/\s+/g, " ")
-      .trim();
+  if (headingIndex < 0) return null;
 
-    if (!candidate || !/[A-Za-z0-9]/.test(candidate)) continue;
-    if (candidate.length <= 240) return candidate;
-
-    const shortened = candidate.slice(0, 237);
-    const lastSpace = shortened.lastIndexOf(" ");
-    return `${shortened.slice(0, lastSpace > 160 ? lastSpace : 237).trimEnd()}...`;
+  const overviewLines: string[] = [];
+  for (const line of lines.slice(headingIndex + 1)) {
+    if (/^\s{0,3}#{1,6}\s+/.test(line)) break;
+    overviewLines.push(line);
   }
 
-  return null;
+  const paragraph = overviewLines.join("\n").split(/\n\s*\n/)[0] ?? "";
+  const candidate = paragraph
+    .split(/\r?\n/)
+    .filter((line) => !/^\s*(?:#|!\[|\[!|\x60{3}|<)/.test(line))
+    .join(" ")
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/[\x60*_~>#]/g, "")
+    .replace(/<[^>]*>/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  if (!candidate || !/[A-Za-z0-9]/.test(candidate)) return null;
+
+  const sentenceEnd = candidate.search(/[.!?](?=\s|$)/);
+  const firstSentence =
+    sentenceEnd < 0 ? candidate : candidate.slice(0, sentenceEnd + 1).trim();
+
+  if (firstSentence.length <= 240) return firstSentence;
+
+  const shortened = firstSentence.slice(0, 237);
+  const lastSpace = shortened.lastIndexOf(" ");
+  return shortened.slice(0, lastSpace > 160 ? lastSpace : 237).trimEnd() + "...";
 }
