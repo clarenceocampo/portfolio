@@ -67,22 +67,22 @@ export function HeroSection() {
             {SITE_META.tagline}
           </p>
 
-          <div className="flex flex-wrap items-center gap-gutter-sm md:gap-gutter-md pt-gutter-xs">
+          <div className="flex flex-nowrap items-center gap-1 pt-gutter-xs sm:gap-gutter-md">
             <ActionLink
               href="/projects#top"
               variant="primary"
-              className="hero-reveal"
+              className="hero-reveal whitespace-nowrap !min-h-9 !px-2 !py-1 !text-xs sm:!min-h-11 sm:!px-gutter-lg sm:!py-gutter-sm sm:!text-label-lg"
               style={revealDelay("240ms")}
             >
               View projects
             </ActionLink>
             <GetInTouchLink
-              className="hero-reveal"
+              className="hero-reveal whitespace-nowrap !min-h-9 !px-2 !py-1 !text-xs sm:!min-h-11 sm:!px-gutter-lg sm:!py-gutter-sm sm:!text-label-lg"
               style={revealDelay("240ms")}
             />
             <span
               aria-hidden="true"
-              className="mx-gutter-xs hidden h-8 w-px bg-outline-variant sm:block"
+              className="mx-1 h-6 w-px shrink-0 bg-outline-variant sm:mx-gutter-xs sm:h-8"
             />
             {SOCIAL_LINKS.map((link) => (
               <a
@@ -92,7 +92,7 @@ export function HeroSection() {
                 rel="noopener noreferrer"
                 aria-label={`Open ${link.label}`}
                 title={link.label}
-                className="hero-reveal button-hover inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded border border-outline-variant bg-surface-container-low text-on-surface-variant transition-colors duration-150 ease-state-change hover:border-primary hover:text-primary motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                className="hero-reveal button-hover inline-flex !h-9 !w-9 shrink-0 cursor-pointer items-center justify-center rounded border border-outline-variant bg-surface-container-low text-on-surface-variant transition-colors duration-150 ease-state-change hover:border-primary hover:text-primary motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:!h-11 sm:!w-11"
                 style={revealDelay("300ms")}
               >
                 <SocialIcon id={link.id} />
