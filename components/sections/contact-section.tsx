@@ -1,98 +1,84 @@
-import {
-  ArrowUpRight,
-  FileText,
-  GitHubIcon,
-  LinkedInIcon,
-  Mail,
-} from "@/components/icons";
-import { CONTACT_CONTENT, type ContactChannel } from "@/data/portfolio";
+import { ContactMessageDialog } from "@/components/sections/contact-message-dialog";
+import { ContactEmailCopy } from "@/components/sections/contact-email-copy";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
+import { CONTACT_CONTENT } from "@/data/portfolio";
 
-function ChannelIcon({ id }: { id: ContactChannel["id"] }) {
-  switch (id) {
-    case "email":
-      return <Mail className="w-5 h-5 text-primary shrink-0" aria-hidden="true" />;
-    case "github":
-      return <GitHubIcon className="w-5 h-5 text-primary shrink-0" />;
-    case "linkedin":
-      return <LinkedInIcon className="w-5 h-5 text-primary shrink-0" />;
-  }
-}
-
-/**
- * Contact section with direct channels and a downloadable resume link.
- */
+/** Centered contact call to action and direct profile links. */
 export function ContactSection() {
+  const email = CONTACT_CONTENT.channels.find((channel) => channel.id === "email");
+  const socialChannels = CONTACT_CONTENT.channels.filter(
+    (channel) => channel.id !== "email",
+  );
+
   return (
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="scroll-mt-20 flex flex-col justify-center min-h-[min(40rem,65svh)] max-w-5xl mx-auto px-page-margin py-section-sm"
+      className="scroll-mt-20 flex min-h-[min(40rem,65svh)] w-full max-w-6xl flex-col justify-center mx-auto px-6 py-section-sm md:px-16 md:py-section"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-start">
-        <div className="lg:col-span-6 flex flex-col gap-gutter-sm md:gap-gutter-md">
-          <h2
-            id="contact-heading"
-            className="font-headline text-headline-md md:text-headline-lg text-on-surface"
-          >
-            {CONTACT_CONTENT.heading}
-          </h2>
-          <p className="font-body text-body-md text-on-surface-variant max-w-prose text-pretty">
-            {CONTACT_CONTENT.description}
-          </p>
-        </div>
+      <ScrollReveal className="mx-auto flex w-full max-w-4xl flex-col items-center gap-gutter-md text-center">
+        <h2
+          id="contact-heading"
+          className="font-headline text-headline-md text-on-surface md:text-headline-lg"
+        >
+          Contact
+        </h2>
+        <span className="inline-flex items-center gap-gutter-sm rounded-full border border-emerald-500/25 bg-emerald-500/10 px-gutter-md py-gutter-xs font-label text-label-sm text-emerald-700 dark:text-emerald-400">
+          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+          Open to software development opportunities
+        </span>
+        <h3
+          className="font-display text-display-lg-mobile text-on-surface text-balance md:text-display-lg"
+        >
+          Let&apos;s build something together.
+        </h3>
+        <p className="max-w-2xl font-body text-body-md text-on-surface-variant text-pretty">
+          {CONTACT_CONTENT.description}
+        </p>
 
-        <div className="lg:col-span-6 flex flex-col gap-gutter-sm">
-          {CONTACT_CONTENT.channels.map((channel) => (
-            <a
-              key={channel.id}
-              href={channel.href}
-              target={channel.external ? "_blank" : undefined}
-              rel={channel.external ? "noopener noreferrer" : undefined}
-              className="flex items-center justify-between gap-gutter-md p-gutter-md md:p-gutter-lg rounded-md border border-outline-variant bg-surface-container-low card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            >
-              <div className="flex items-center gap-gutter-md min-w-0">
-                <ChannelIcon id={channel.id} />
-                <div className="flex flex-col gap-gutter-xs min-w-0">
-                  <span className="font-title text-title-lg text-on-surface">
-                    {channel.label}
-                  </span>
-                  <span className="font-label text-label-sm text-on-surface-variant truncate">
-                    {channel.value}
-                  </span>
-                </div>
-              </div>
-              <ArrowUpRight
-                className="w-4 h-4 text-on-surface-variant shrink-0"
-                aria-hidden="true"
-              />
-            </a>
-          ))}
+        {email && (
+          <div className="flex flex-wrap items-center justify-center gap-gutter-sm pt-gutter-xs">
+            <ContactMessageDialog contactEmail={email.value} />
+            <ContactEmailCopy email={email.value} />
+          </div>
+        )}
+      </ScrollReveal>
 
+      <div className="mt-gutter-xl grid grid-cols-1 gap-gutter-sm sm:grid-cols-2 lg:grid-cols-3">
+        {socialChannels.map((channel, index) => (
+          <ScrollReveal key={channel.id} delay={index * 80}>
           <a
-            href="/resume.pdf"
-            download="Clarence-Ocampo-Resume.pdf"
-            aria-label="Download resume PDF"
-            className="flex items-center justify-between gap-gutter-md p-gutter-md md:p-gutter-lg rounded-md border border-outline-variant bg-surface-container text-left cursor-pointer card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            href={channel.href}
+            target={channel.external ? "_blank" : undefined}
+            rel={channel.external ? "noopener noreferrer" : undefined}
+            className="group card-hover flex min-h-20 flex-col justify-center gap-gutter-xs rounded-md border border-outline-variant bg-surface-container-low p-gutter-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
-            <div className="flex items-center gap-gutter-md min-w-0">
-              <FileText
-                className="w-5 h-5 text-primary shrink-0"
-                aria-hidden="true"
-              />
-              <div className="flex flex-col gap-gutter-xs min-w-0">
-                <span className="font-title text-title-lg text-on-surface">
-                  {CONTACT_CONTENT.resumeSlot.label}
-                </span>
-                <span className="font-label text-label-sm text-on-surface-variant">
-                  {CONTACT_CONTENT.resumeSlot.description}
-                </span>
-              </div>
-            </div>
-            <span className="font-label text-label-sm text-primary shrink-0">
-              {CONTACT_CONTENT.resumeSlot.status}
+            <span className="font-title text-title-md text-on-surface">
+              {channel.label} <span aria-hidden="true">↗</span>
+            </span>
+            <span className="truncate font-label text-label-sm text-on-surface-variant group-hover:text-primary">
+              {channel.id === "github"
+                ? "github.com/clarenceocampo"
+                : "/in/clarence-ocampo"}
             </span>
           </a>
-        </div>
+          </ScrollReveal>
+        ))}
+
+        <ScrollReveal delay={socialChannels.length * 80}>
+        <a
+          href="/resume.pdf"
+          download="Clarence-Ocampo-Resume.pdf"
+          className="card-hover flex min-h-20 flex-col justify-center gap-gutter-xs rounded-md border border-outline-variant bg-surface-container-low p-gutter-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        >
+          <span className="font-title text-title-md text-on-surface">
+            Resume <span aria-hidden="true">↓</span>
+          </span>
+          <span className="font-label text-label-sm text-on-surface-variant">
+            Download PDF
+          </span>
+        </a>
+        </ScrollReveal>
       </div>
     </section>
   );

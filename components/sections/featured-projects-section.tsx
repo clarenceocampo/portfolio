@@ -1,20 +1,21 @@
 import { ProjectCard } from "@/components/projects/project-card";
 import { ViewAllProjectsLink } from "@/components/projects/view-all-projects-link";
-import { getFeaturedProjects, PROJECTS } from "@/data/portfolio";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
+import { PROJECTS } from "@/data/portfolio";
 
 /**
  * Featured projects showcase linking to individual detail pages and full archive.
  */
 export function FeaturedProjectsSection() {
-  const featuredProjects = getFeaturedProjects();
+  const featuredProjects = PROJECTS.slice(0, 3);
 
   return (
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="scroll-mt-20 max-w-5xl w-full mx-auto px-page-margin py-section-sm md:py-section border-b border-outline-variant"
+      className="scroll-mt-20 max-w-6xl w-full mx-auto px-6 py-section-sm md:px-16 md:py-section border-b border-outline-variant"
     >
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm sm:gap-gutter-md mb-gutter-lg md:mb-gutter-xl">
+      <ScrollReveal className="mb-gutter-lg flex flex-col justify-between gap-gutter-sm sm:flex-row sm:items-end sm:gap-gutter-md md:mb-gutter-xl">
         <div className="flex flex-col gap-gutter-xs">
           <h2
             id="projects-heading"
@@ -30,12 +31,14 @@ export function FeaturedProjectsSection() {
         </div>
 
         {PROJECTS.length > 0 && <ViewAllProjectsLink />}
-      </div>
+      </ScrollReveal>
 
       {featuredProjects.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md md:gap-gutter-lg items-stretch">
-          {featuredProjects.map((project) => (
-            <ProjectCard key={project.slug} project={project} headingLevel="h3" />
+        <div className="flex flex-col gap-gutter-md">
+          {featuredProjects.map((project, index) => (
+            <ScrollReveal key={project.slug} delay={index * 80}>
+              <ProjectCard project={project} headingLevel="h3" variant="row" />
+            </ScrollReveal>
           ))}
         </div>
       )}

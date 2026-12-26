@@ -1,10 +1,15 @@
-export type ProjectCategory = "full-stack" | "frontend";
+export type ProjectCategory = "full-stack" | "frontend" | "mobile";
 
 export interface ProjectItem {
   slug: string;
   title: string;
   category: ProjectCategory;
   featured: boolean;
+  statusLabel?: string;
+  image?: {
+    src: string;
+    alt: string;
+  };
   eyebrow: string;
   summary: string;
   mobileSummary: string;
@@ -15,8 +20,11 @@ export interface ProjectItem {
     primary?: boolean;
   }[];
   isTemplate: boolean;
-  liveDemoHref: string;
-  sourceCodeHref: string;
+  sourceCodeHref?: string;
+  demo?: {
+    href: string;
+    type: "website" | "video";
+  };
 }
 
 export interface EducationItem {
@@ -45,7 +53,7 @@ export const SITE_META = {
   fullName: "Clarence Ocampo",
   roleLabel: "Full-Stack Web Developer",
   tagline:
-    "I design and build full-stack web applications from scratch.",
+    "I design and build full-stack apps end to end, from Next.js and PostgreSQL backends to cross-platform mobile with Expo.",
   footerTagline: "Full-stack web development portfolio",
 } as const;
 
@@ -76,7 +84,8 @@ export const ABOUT_CONTENT = {
       label: "Frontend",
       items: ["Next.js (App Router)", "React", "TypeScript", "Tailwind CSS"],
     },
-    { label: "Data", items: ["PostgreSQL"] },
+    { label: "Mobile · New", items: ["Expo", "React Native"] },
+    { label: "Backend & data", items: ["PostgreSQL"] },
   ],
   details: [
     { label: "Focus", value: "Full-stack web apps" },
@@ -103,11 +112,11 @@ export const EDUCATION_ITEMS: EducationItem[] = [
   },
   {
     id: "certificates-slot",
-    periodLabel: "Certificates & Courses · Year",
-    statusLabel: "Template slot",
+    periodLabel: "Self-directed · Ongoing",
+    statusLabel: "Ongoing",
     statusTone: "neutral",
     title: "Full-Stack & Web Development Coursework",
-    organization: "Issuing Organization / Self-Directed Study",
+    organization: "Independent study and personal projects",
     detailsLabel: "Coursework & focus",
     details: [
       "React",
@@ -154,7 +163,33 @@ export const CONTACT_CONTENT = {
   },
 } as const;
 
-export const PROJECTS: ProjectItem[] = [];
+export const PROJECTS: ProjectItem[] = [
+  {
+    slug: "project-showcase-template",
+    title: "Project Showcase Template",
+    category: "mobile",
+    featured: true,
+    eyebrow: "Template entry · UI preview",
+    summary:
+      "A sample project entry for reviewing the portfolio card, project detail layout, and technology tags before adding a real build.",
+    mobileSummary:
+      "A clearly marked sample entry for reviewing the project showcase UI.",
+    problemStatement:
+      "This template entry provides representative content to preview how a project is presented across the portfolio. Replace this text with the problem your project addresses.",
+    features: [
+      "A concise project summary for archive and featured cards.",
+      "A longer project story for the detail page.",
+      "Technology tags and placeholder media for visual review.",
+    ],
+    technologies: [
+      { name: "Next.js", primary: true },
+      { name: "TypeScript", primary: true },
+      { name: "PostgreSQL" },
+      { name: "Tailwind CSS" },
+    ],
+    isTemplate: true,
+  },
+];
 
 export const NAV_LINKS = [
   { label: "Projects", href: "/#projects" },

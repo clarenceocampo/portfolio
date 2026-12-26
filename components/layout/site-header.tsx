@@ -144,7 +144,7 @@ export function SiteHeader() {
       ref={headerRef}
       className="sticky top-0 z-30 border-b border-outline-variant bg-surface"
     >
-      <div className="max-w-5xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+      <div className="max-w-6xl w-full mx-auto px-6 md:px-16 h-16 flex items-center justify-between gap-gutter-md">
         <Link
           href="/"
           onClick={handleBrandClick}
@@ -201,7 +201,7 @@ export function SiteHeader() {
                   href={item.href}
                   aria-current={isActive ? "location" : undefined}
                   onClick={(event) => handleSectionNavigation(event, item.href)}
-                  className={`whitespace-nowrap font-body text-label-lg relative rounded px-gutter-xs py-gutter-xs transition-colors duration-150 ease-state-change after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:rounded-full after:bg-primary after:transition-opacity after:duration-150 after:ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${isActive
+                  className={`relative inline-flex min-h-11 items-center whitespace-nowrap rounded px-gutter-xs font-body text-label-lg transition-colors duration-150 ease-state-change after:absolute after:inset-x-1 after:bottom-1.5 after:h-0.5 after:rounded-full after:bg-primary after:transition-opacity after:duration-150 after:ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${isActive
                       ? "text-primary after:opacity-100"
                       : "text-on-surface-variant hover:text-primary after:opacity-0"
                     }`}
@@ -217,10 +217,9 @@ export function SiteHeader() {
             target="_blank"
             rel="noopener noreferrer"
             title="Open resume in a new tab"
-            className="hidden lg:inline-flex items-center justify-center gap-gutter-xs whitespace-nowrap px-gutter-md py-gutter-xs rounded border border-outline-variant bg-surface-container-low text-on-surface-variant font-label text-label-md transition-colors duration-150 ease-state-change hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="button-hover hidden min-h-11 lg:inline-flex items-center justify-center whitespace-nowrap rounded-md border border-primary/70 bg-surface-container-low px-gutter-md py-gutter-xs font-label text-label-md text-primary transition-colors duration-150 ease-state-change hover:bg-secondary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
-            <FileText className="w-4 h-4" aria-hidden="true" />
-            <span>Resume</span>
+            Resume
           </a>
 
           <Button
@@ -258,7 +257,7 @@ export function SiteHeader() {
           aria-label="Mobile primary"
           className="lg:hidden absolute top-full left-0 right-0 z-50 border-t border-b border-outline-variant bg-surface-container-low shadow-lg"
         >
-          <div className="max-w-5xl mx-auto px-page-margin py-gutter-md flex flex-col gap-gutter-xs">
+          <div className="max-w-6xl w-full mx-auto px-6 md:px-16 py-gutter-md flex flex-col gap-gutter-xs">
             {NAV_LINKS.map((item) => {
               const sectionId = item.href.slice(item.href.indexOf("#") + 1);
               const isActive =
@@ -270,7 +269,7 @@ export function SiteHeader() {
                   href={item.href}
                   aria-current={isActive ? "location" : undefined}
                   onClick={(event) => handleSectionNavigation(event, item.href)}
-                  className={`font-body text-title-md hover:bg-surface-container relative rounded px-gutter-sm py-gutter-sm transition-colors duration-150 ease-state-change after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:rounded-full after:bg-primary after:transition-opacity after:duration-150 after:ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${isActive
+                  className={`min-h-11 font-body text-title-md hover:bg-surface-container relative rounded px-gutter-sm py-gutter-sm transition-colors duration-150 ease-state-change after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:rounded-full after:bg-primary after:transition-opacity after:duration-150 after:ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${isActive
                       ? "text-primary after:opacity-100"
                       : "text-on-surface hover:text-primary after:opacity-0"
                     }`}
@@ -285,7 +284,7 @@ export function SiteHeader() {
               rel="noopener noreferrer"
               title="Open resume in a new tab"
               onClick={() => setMenuOpen(false)}
-              className="mt-gutter-xs inline-flex items-center justify-between px-gutter-sm py-gutter-sm rounded border border-outline-variant bg-surface-container text-on-surface-variant font-label text-label-md cursor-pointer transition-colors duration-150 ease-state-change hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="button-hover mt-gutter-xs inline-flex items-center justify-between px-gutter-sm py-gutter-sm rounded border border-outline-variant bg-surface-container text-on-surface-variant font-label text-label-md cursor-pointer transition-colors duration-150 ease-state-change hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <span className="inline-flex items-center gap-gutter-xs">
                 <FileText className="w-4 h-4" aria-hidden="true" />

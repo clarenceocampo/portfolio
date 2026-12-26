@@ -1,59 +1,115 @@
-import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight } from "@/components/icons";
 import { Chip } from "@/components/ui/chip";
-import { MediaPlaceholder } from "@/components/ui/media-placeholder";
+import { ProjectCardLink } from "@/components/projects/project-card-link";
+import { ProjectStatusBadge } from "@/components/projects/project-status-badge";
 import type { ProjectItem } from "@/data/portfolio";
 
 interface ProjectCardProps {
   project: ProjectItem;
   headingLevel?: "h2" | "h3";
+  variant?: "row" | "featured" | "grid";
 }
 
-/**
- * Interactive project card matching the Stitch responsive spec:
- * compact horizontal row on mobile and vertical 16:9 card from md upward.
- */
 export function ProjectCard({
   project,
   headingLevel = "h3",
+  variant = "grid",
 }: ProjectCardProps) {
   const HeadingTag = headingLevel;
-  const visibleTags = project.technologies.slice(0, 2);
+  const isGrid = variant === "grid";
+  const statusLabel =
+    project.statusLabel ?? (project.isTemplate ? "Template entry" : "In Development");
+  const categoryLabel =
+    project.category === "mobile"
+      ? "Mobile · Cross-platform"
+      : project.category === "full-stack"
+        ? "Full-stack · Web"
+        : "Frontend · Web";
+  const imageSizes = isGrid
+    ? "(max-width: 767px) 100vw, (max-width: 1152px) 50vw, 576px"
+    : "(max-width: 767px) 100vw, (max-width: 1152px) 42vw, 484px";
 
   return (
-    <Link
+    <ProjectCardLink
       href={`/projects/${project.slug}#top`}
-      className="group card-hover h-full rounded-md border border-outline-variant bg-surface-container-low overflow-hidden flex flex-row md:flex-col items-stretch focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      aria-label={`View ${project.title} project`}
+      className={`group card-hover h-full overflow-hidden rounded-md border border-outline-variant bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+        isGrid
+          ? "flex flex-col"
+          : "flex flex-col md:min-h-[11.5rem] md:flex-row"
+      }`}
     >
-      <MediaPlaceholder variant="card" />
+      <div
+        className={`relative aspect-video w-full shrink-0 overflow-hidden bg-surface-container ${
+          isGrid ? "md:w-full" : "md:w-[32%]"
+        }`}
+      >
+        {project.image ? (
+          <Image
+            src={project.image.src}
+            alt={project.image.alt}
+            fill
+            sizes={imageSizes}
+            className="object-cover"
+          />
+        ) : (
+          <div
+            className="absolute inset-0 flex items-center justify-center bg-surface-container px-gutter-md text-center font-label text-label-sm text-on-surface-variant"
+            aria-hidden="true"
+          >
+            {project.title} screenshot
+          </div>
+        )}
+      </div>
 
-      <div className="flex-1 min-w-0 p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md justify-between">
-        <div className="flex flex-col gap-gutter-xs md:gap-gutter-sm">
-          <div className="flex items-start justify-between gap-gutter-sm md:gap-gutter-md">
-            <HeadingTag className="font-title text-title-lg text-on-surface">
+      <div
+        className={`flex min-w-0 flex-1 flex-col justify-center gap-gutter-sm ${
+          variant === "featured"
+            ? "p-gutter-lg md:p-6"
+            : variant === "row"
+              ? "p-gutter-md md:p-gutter-lg"
+              : "p-gutter-md md:p-gutter-lg"
+        }`}
+      >
+        <div className="flex min-w-0 flex-col gap-gutter-sm">
+          <div className="flex flex-wrap items-center gap-gutter-sm">
+            <ProjectStatusBadge label={statusLabel} isTemplate={project.isTemplate} />
+            <span className="font-label text-label-sm uppercase tracking-wider text-primary">
+              {categoryLabel}
+            </span>
+          </div>
+
+          <div className="flex min-w-0 items-center justify-between gap-gutter-md">
+            <HeadingTag
+              className={`min-w-0 font-title text-on-surface text-balance ${
+                variant === "featured"
+                  ? "text-headline-md"
+                  : "text-title-lg"
+              }`}
+            >
               {project.title}
             </HeadingTag>
-            <span className="inline-flex items-center gap-gutter-xs font-label text-label-md text-primary shrink-0">
-              <span className="hidden md:inline">View project</span>
+            <span className="inline-flex shrink-0 items-center gap-1 font-label text-label-sm text-primary transition-colors group-hover:text-on-surface">
+              <span>View project</span>
               <ArrowRight
-                className="w-4 h-4 transition-transform duration-200 ease-card-hover motion-reduce:transition-none group-hover:translate-x-0.5"
+                className="h-4 w-4 transition-transform duration-200 ease-card-hover motion-reduce:transition-none group-hover:translate-x-0.5"
                 aria-hidden="true"
               />
             </span>
           </div>
 
-          <p className="font-body text-body-sm leading-relaxed text-on-surface-variant line-clamp-2 md:line-clamp-none text-pretty">
+          <p className="font-body text-body-sm leading-relaxed text-on-surface-variant line-clamp-2 text-pretty">
             {project.summary}
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-gutter-xs pt-gutter-xs">
-          {project.isTemplate && <Chip>Template entry</Chip>}
-          {visibleTags.map((tech) => (
-            <Chip key={tech.name}>{tech.name}</Chip>
+        <div className="flex flex-wrap gap-gutter-xs">
+          {project.technologies.map((technology) => (
+            <Chip key={technology.name}>{technology.name}</Chip>
           ))}
         </div>
       </div>
-    </Link>
+    </ProjectCardLink>
   );
 }

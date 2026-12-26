@@ -1,6 +1,6 @@
 # Development Status
 
-Last verified: 2026-12-16
+Last verified: 2026-12-21
 
 ## Objective and phase
 
@@ -22,8 +22,19 @@ Build a personal full-stack web development portfolio. The project is in the fou
 ## Unfinished and unverified
 
 - No verified portfolio records have been added yet; add only projects with confirmed descriptions, links, and media.
+- The supplied hero photo is present at `public/images/clarence-ocampo.jpg` and is rendered in the hero avatar.
+- Contact section has an accessible message dialog and a server-side Gmail SMTP integration. The form is text-only and has no file attachment support. Delivery is blocked until Gmail account access is restored and `SMTP_USER` plus `SMTP_APP_PASSWORD` are configured in `.env.local` and the deployment environment. The Gmail account needs 2-Step Verification to create an app password.
 - Manual browser checks for responsive layout, keyboard navigation, focus states, external links, and visual spacing have not been completed.
 - Automated tests cover pure selection and detection logic; browser interactions and the other GitHub response states still need regression coverage.
+ 
+## Data needed to finish portfolio content
+
+- **Hero photo:** supplied and wired at `public/images/clarence-ocampo.jpg`, with a circular crop and alt text `Clarence Ocampo`.
+- **Each real project:** project name and slug, category, status, short card description, detailed problem statement, key features/implementation decisions, technology tags, and whether it should be featured.
+- **Project links and media:** source repository URL, optional deployed website URL or demo video URL, and a real screenshot with descriptive alt text. Keep the existing media placeholder when no screenshot is ready; omit unavailable demo links until provided.
+- **Template cleanup:** replace or remove the `Project Showcase Template` record once the first verified project details are ready. Do not publish invented project facts as real portfolio content.
+- **Existing profile data to confirm when convenient:** education/program details and dates, contact email and social profile URLs, resume PDF, and the current location/availability wording.
+- **Contact form setup:** regain access to the Gmail account before creating an app password; then configure `SMTP_USER` and `SMTP_APP_PASSWORD` locally and on Vercel. Do not commit the app password.
 
 ## Known issues and blockers
 
@@ -49,6 +60,8 @@ Build a personal full-stack web development portfolio. The project is in the fou
 - Development API check passed: /api/github returned HTTP 200 with an active project.
 - Live enriched GitHub API response and non-active response states have not been rechecked in this turn.
 - Not tested: production build after this change, manual desktop/mobile browser review, accessibility audit, or real project links.
+- Contact form route rejects malformed and cross-origin submissions; valid submissions return a safe configuration error until Gmail SMTP credentials are added. Actual email delivery has not been verified.
+- The portfolio owner currently cannot access the Gmail account to create the required app password; contact form delivery remains unconfigured.
 
 ## Next recommended task
 

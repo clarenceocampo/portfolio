@@ -237,19 +237,12 @@ export function CurrentFocusCard() {
       : "Not available";
 
   return (
-    <Card
-      variant="elevated"
-      className="hero-reveal hero-reveal--right relative overflow-hidden border-primary/30 bg-surface-container-low p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md shadow-lg"
-    >
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-0.5"
-        style={{
-          background:
-            "linear-gradient(90deg, transparent 0%, var(--color-primary) 30%, var(--color-primary) 70%, transparent 100%)",
-        }}
-      />
-      <TiltCard className="flex flex-col gap-gutter-lg">
+    <div className="hero-focus-wrap hero-reveal hero-reveal--right relative isolate">
+      <Card
+        variant="elevated"
+        className="relative z-10 overflow-hidden border-outline-variant bg-surface-container-low p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md shadow-lg"
+      >
+        <TiltCard className="flex flex-col gap-gutter-lg">
         <div className="flex flex-wrap items-center justify-between gap-gutter-sm md:gap-gutter-md">
           <div className="flex items-center gap-gutter-sm min-w-0">
             <Code2
@@ -272,7 +265,6 @@ export function CurrentFocusCard() {
           >
             {isActive && (
               <span aria-hidden="true" className="relative flex h-[7px] w-[7px]">
-                <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-700/60 dark:bg-emerald-400/60 motion-reduce:hidden animate-ping" />
                 <span className="relative inline-flex h-[7px] w-[7px] rounded-full bg-emerald-700 dark:bg-emerald-400" />
               </span>
             )}
@@ -325,7 +317,8 @@ export function CurrentFocusCard() {
             />
           </a>
         ) : null}
-      </TiltCard>
-    </Card>
+        </TiltCard>
+      </Card>
+    </div>
   );
 }

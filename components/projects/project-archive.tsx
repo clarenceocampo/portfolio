@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { ArrowLeft } from "@/components/icons";
 import { ProjectCard } from "@/components/projects/project-card";
 import { Button } from "@/components/ui/button";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import type { ProjectCategory, ProjectItem } from "@/data/portfolio";
 import Link from "next/link";
 import { requestHomeScrollRestore } from "@/lib/home-scroll-restoration";
@@ -15,6 +16,7 @@ const FILTER_OPTIONS: { value: FilterValue; label: string }[] = [
   { value: "all", label: "All" },
   { value: "full-stack", label: "Full-Stack" },
   { value: "frontend", label: "Frontend" },
+  { value: "mobile", label: "Mobile" },
 ];
 
 const BATCH_SIZE = 4;
@@ -41,6 +43,8 @@ export function ProjectArchive({ projects }: ProjectArchiveProps) {
     ? matchingProjects.slice(0, visibleLimit)
     : matchingProjects;
   const hasMore = shouldPaginate && visibleProjects.length < matchingProjects.length;
+  const leadProject = visibleProjects[0];
+  const otherProjects = visibleProjects.slice(1);
 
   const handleHomeNavigation = (event: { preventDefault: () => void }) => {
     if (!requestHomeScrollRestore()) return;
@@ -55,7 +59,7 @@ export function ProjectArchive({ projects }: ProjectArchiveProps) {
 
   return (
     <>
-      <div className="flex flex-col gap-gutter-md md:gap-gutter-lg mb-gutter-lg md:mb-gutter-xl">
+      <ScrollReveal className="mb-gutter-lg flex flex-col gap-gutter-md md:mb-gutter-xl md:gap-gutter-lg">
         <div>
           <Link
             href="/"
@@ -63,7 +67,7 @@ export function ProjectArchive({ projects }: ProjectArchiveProps) {
             className="inline-flex items-center gap-gutter-xs font-label text-label-md text-primary hover:underline transition-colors duration-150 ease-state-change rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            <span>Back to home</span>
+            <span>Home / Projects</span>
           </Link>
         </div>
 
@@ -74,7 +78,7 @@ export function ProjectArchive({ projects }: ProjectArchiveProps) {
             </h1>
             <p className="font-body text-body-md text-on-surface-variant max-w-prose">
               {projects.length > 0
-                ? "Complete archive of personal full-stack and frontend software builds, filterable by focus area."
+                ? "Complete archive of personal full-stack, frontend, and mobile builds, filterable by focus area."
                 : "No projects have been added yet."}
             </p>
           </div>
@@ -90,7 +94,7 @@ export function ProjectArchive({ projects }: ProjectArchiveProps) {
 
         {projects.length > 0 && (
           <div
-            className="flex flex-nowrap overflow-x-auto pb-1 items-center gap-gutter-xs"
+            className="flex flex-nowrap overflow-x-auto pb-1 items-center gap-gutter-sm"
             role="group"
             aria-label="Filter projects by category"
           >
@@ -102,7 +106,7 @@ export function ProjectArchive({ projects }: ProjectArchiveProps) {
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => handleFilterChange(option.value)}
-                  className={`shrink-0 inline-flex items-center px-gutter-md py-gutter-xs rounded-full font-label text-label-sm transition-colors duration-150 ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                  className={`min-h-11 shrink-0 inline-flex items-center px-gutter-md py-gutter-xs rounded-full font-label text-label-sm transition-colors duration-150 ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                     isSelected
                       ? "bg-secondary-container text-on-secondary-container"
                       : "border border-outline-variant bg-surface-container text-on-surface-variant hover:border-primary"
@@ -114,13 +118,22 @@ export function ProjectArchive({ projects }: ProjectArchiveProps) {
             })}
           </div>
         )}
-      </div>
+      </ScrollReveal>
 
-      {visibleProjects.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md md:gap-gutter-lg items-stretch">
-          {visibleProjects.map((project) => (
-            <ProjectCard key={project.slug} project={project} headingLevel="h2" />
-          ))}
+      {leadProject && (
+        <div className="flex flex-col gap-gutter-md">
+          <ScrollReveal>
+          <ProjectCard project={leadProject} headingLevel="h2" variant="featured" />
+          </ScrollReveal>
+          {otherProjects.length > 0 && (
+            <div className="grid gap-6 md:grid-cols-2 items-stretch">
+              {otherProjects.map((project, index) => (
+                <ScrollReveal key={project.slug} className="h-full" delay={(index + 1) * 80}>
+                  <ProjectCard project={project} headingLevel="h2" variant="grid" />
+                </ScrollReveal>
+              ))}
+            </div>
+          )}
         </div>
       )}
 

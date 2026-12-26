@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <div className="flex-1 max-w-5xl w-full mx-auto px-page-margin py-section-sm md:py-section">
+    <div className="flex-1 max-w-6xl w-full mx-auto px-6 py-section-sm md:px-16 md:py-section">
       <ProjectArchive projects={PROJECTS} />
     </div>
   );
